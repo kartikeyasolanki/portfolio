@@ -1,16 +1,685 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Kartikeya Solanki - Data Science Portfolio</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Kanit:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,300;1,400&display=swap" rel="stylesheet">
-    <script type="module" crossorigin src="./assets/index-Bqxoh687.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-NvQp8ul5.css">
-  </head>
-  <body class="bg-[#0C0C0C] text-[#D7E2EA] font-sans m-0 p-0 box-border">
-    <div id="root" class="bg-[#0C0C0C]"></div>
-  </body>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kartikeya Solanki portfolio</title>
+<meta name="claude:search" content="Personal portfolio website of Kartikeya Solanki, an undergraduate at IIM Mumbai who also studies data science at IIT Madras. It opens on an animated sea chart tracing a route through five cities, then presents projects, writing, leadership, honours and skills. Visitors can try three small interactive demos: an import concentration (HHI) gauge, a supply chain network with sites to close, and a loan EMI calculator.">
+<meta name="description" content="Kartikeya Solanki: undergraduate at IIM Mumbai and data science student at IIT Madras. Projects in supply chains, import dependence, loan analytics and simulation.">
+<meta property="og:title" content="Kartikeya Solanki">
+<meta property="og:description" content="I build models of how goods, money and risk move. IIM Mumbai and IIT Madras.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2315223E'/%3E%3Cpath d='M7 22C12 8 20 24 25 10' fill='none' stroke='%23FF7DC6' stroke-width='2.5' stroke-linecap='round'/%3E%3Ccircle cx='25' cy='10' r='3' fill='%23FF7DC6'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&family=Schibsted+Grotesk:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
+<style>
+/* Plan: a sea chart. Deep water is paper, shallows are pale blue panels, land is buff, and chart magenta marks the route and anything live. Italic serif for headings (water names are italic on charts), upright for the name. Left aligned throughout; one route runs through the page. */
+:root{--water:#F3F7F6;--shoal:#D6E7ED;--land:#EFE3B6;--coast:#8C8259;--ink:#15223E;--ink2:#4B5874;--line:#C3D2DA;--magenta:#AE1570;--magenta-soft:#F4D6E8;--ok:#1B7F6B;--warn:#9A6500;--bad:#BF3A2D;
+--display:"Bodoni Moda","Didot","Bodoni MT",Georgia,serif;--body:"Schibsted Grotesk","Segoe UI",system-ui,sans-serif;--gut:clamp(18px,5vw,56px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--water:#0D1F3A;--shoal:#15335B;--land:#3A3A2C;--coast:#9A916A;--ink:#EAF0F6;--ink2:#A9B8CD;--line:#2A4670;--magenta:#FF7DC6;--magenta-soft:#4B2148;--ok:#57D3B8;--warn:#F0B64A;--bad:#FF8375}}
+:root[data-theme="dark"]{color-scheme:dark;--water:#0D1F3A;--shoal:#15335B;--land:#3A3A2C;--coast:#9A916A;--ink:#EAF0F6;--ink2:#A9B8CD;--line:#2A4670;--magenta:#FF7DC6;--magenta-soft:#4B2148;--ok:#57D3B8;--warn:#F0B64A;--bad:#FF8375}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--water);color:var(--ink);font:400 17px/1.6 var(--body);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0}ul,ol{padding:0;list-style:none}
+a{color:inherit}
+h2{font:italic 500 clamp(2.3rem,5.4vw,3.9rem)/1.02 var(--display);letter-spacing:-.015em;text-wrap:balance}
+h3{font:italic 500 clamp(1.6rem,3vw,2.2rem)/1.1 var(--display);text-wrap:balance}
+.wrap{max-width:1120px;margin:0 auto;padding:0 var(--gut)}
+.sec{padding-block:clamp(64px,9vw,120px)}
+.lede{max-width:62ch;color:var(--ink2);margin-top:18px}
+.small{font-size:.86rem;color:var(--ink2)}
+.big .num,.big.num{font-variant-numeric:lining-nums tabular-nums}
+:focus-visible{outline:2px solid var(--magenta);outline-offset:3px;border-radius:4px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.bar{position:fixed;inset:0 0 auto 0;height:3px;background:var(--magenta);transform:scaleX(0);transform-origin:0 50%;z-index:20}
+.rail{position:fixed;left:18px;top:50%;height:min(64vh,520px);width:44px;transform:translateY(-50%);z-index:15;display:none;opacity:0;pointer-events:none;transition:opacity .4s}
+.rail.show{opacity:1;pointer-events:auto}
+.rail svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.rail .track{fill:none;stroke:var(--line);stroke-width:1.5;stroke-dasharray:3 5}
+.rail .done{fill:none;stroke:var(--magenta);stroke-width:2;stroke-linecap:round}
+.rail a{position:absolute;left:0;width:44px;height:22px;margin-top:-11px;text-decoration:none;display:block}
+.rail a i{position:absolute;left:var(--x);top:50%;width:9px;height:9px;margin:-4.5px;border-radius:50%;background:var(--water);border:1.5px solid var(--ink2);transition:transform .25s,background .25s,border-color .25s}
+.rail a.on i{background:var(--magenta);border-color:var(--magenta);transform:scale(1.25)}
+.rail a span{position:absolute;left:38px;top:50%;transform:translate(-6px,-50%);white-space:nowrap;font-size:.8rem;background:var(--ink);color:var(--water);padding:3px 9px;border-radius:99px;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s}
+.rail a:hover span,.rail a:focus-visible span{opacity:1;transform:translate(0,-50%)}
+.rail .boat{position:absolute;width:14px;height:14px;margin:-7px;border-radius:50% 50% 50% 0;background:var(--magenta);transform:rotate(-45deg);box-shadow:0 0 0 4px color-mix(in srgb,var(--magenta) 22%,transparent)}
+@media (min-width:1280px){.rail{display:block}.bar{display:none}}
+</style>
+<div class="bar" id="bar" aria-hidden="true"></div>
+<nav class="rail" id="rail" aria-label="Sections"></nav>
+
+<style>
+.hero{position:relative;min-height:clamp(640px,60vw,840px);display:flex;align-items:flex-end;overflow:hidden;border-bottom:1px solid var(--line)}
+.sea{position:absolute;inset:0}
+.sea canvas{width:100%;height:100%;display:block}
+.sea::after{content:"";position:absolute;inset:0;background:radial-gradient(120% 95% at 0% 100%,var(--water) 0 34%,transparent 66%);pointer-events:none}
+.copy{position:relative;z-index:2;padding:0 var(--gut) clamp(34px,5vw,64px);max-width:760px}
+.hero h1{font:500 clamp(3.4rem,8.4vw,7.6rem)/.9 var(--display);letter-spacing:-.025em}
+.hero h1 span{display:block;overflow:hidden;padding-bottom:.08em}
+.hero h1 b{display:block;font-weight:inherit;animation:rise 1s cubic-bezier(.2,.8,.2,1) both}
+.hero h1 span+span b{animation-delay:.12s}
+@keyframes rise{from{transform:translateY(105%)}to{transform:none}}
+.hero p{max-width:46ch;margin-top:20px;font-size:1.08rem;animation:fadein 1s .5s both}
+@keyframes fadein{from{opacity:.01}to{opacity:1}}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px;animation:fadein 1s .7s both}
+.btn{display:inline-flex;align-items:center;gap:8px;font:600 .98rem var(--body);padding:12px 20px;border-radius:99px;border:1.5px solid var(--ink);background:var(--ink);color:var(--water);text-decoration:none;cursor:pointer;transition:transform .2s,background .2s,color .2s,border-color .2s}
+.btn:hover{transform:translateY(-2px);background:var(--magenta);border-color:var(--magenta)}
+.btn.quiet{background:transparent;color:var(--ink)}
+.btn.quiet:hover{color:var(--water)}
+@media (max-width:1100px){.hero{display:block;min-height:0}.hero h1{font-size:clamp(3.4rem,13vw,7rem)}.sea{position:relative;height:84vw;min-height:300px;max-height:460px}.sea::after{background:linear-gradient(to top,var(--water),transparent 26%)}.copy{padding-top:6px}}
+.legs{display:grid;grid-template-columns:repeat(5,1fr);gap:0;border-bottom:1px solid var(--line)}
+.legs li{padding:18px var(--gut) 20px 20px;border-left:1px solid var(--line);position:relative;transition:background .25s}
+.legs li:first-child{border-left:0;padding-left:var(--gut)}
+.legs li:hover{background:var(--shoal)}
+.legs .n{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--magenta);color:var(--water);font:700 .74rem var(--body);margin-bottom:8px}
+.legs strong{display:block;font:600 1.3rem/1.3 var(--display)}
+.legs span.small{display:block;margin-top:4px}
+@media (max-width:900px){.legs{grid-template-columns:1fr 1fr}.legs li{border-left:0;border-top:1px solid var(--line);padding:14px var(--gut)}.legs li:nth-child(-n+2){border-top:0}}
+</style>
+<header class="hero" id="start">
+  <div class="sea"><canvas id="chart" role="img" aria-label="A sea chart of South Asia and the Arabian Sea. A route runs from Dhaka to Colombo, Jeddah, Chandigarh and Mumbai."></canvas></div>
+  <div class="copy">
+    <h1><span><b>Kartikeya</b></span><span><b>Solanki</b></span></h1>
+    <p>I build models of how goods, money and risk move. I am in the first undergraduate cohort at IIM Mumbai and study data science at IIT Madras alongside it.</p>
+    <div class="cta"><a class="btn" href="#work">See the work</a><a class="btn quiet" href="#hello">Get in touch</a></div>
+  </div>
+</header>
+<ol class="legs" id="legs" aria-label="Five cities I have lived in, in order">
+  <li data-c="0"><span class="n">1</span><strong>Dhaka</strong><span class="small num">23.81°N 90.41°E</span><span class="small">Bangladesh</span></li>
+  <li data-c="1"><span class="n">2</span><strong>Colombo</strong><span class="small num">6.93°N 79.86°E</span><span class="small">Colombo International School</span></li>
+  <li data-c="2"><span class="n">3</span><strong>Jeddah</strong><span class="small num">21.49°N 39.19°E</span><span class="small">Delhi Public School, and a taekwondo green belt</span></li>
+  <li data-c="3"><span class="n">4</span><strong>Chandigarh</strong><span class="small num">30.73°N 76.78°E</span><span class="small">Classes X and XII, both with distinction</span></li>
+  <li data-c="4"><span class="n">5</span><strong>Mumbai</strong><span class="small num">19.08°N 72.88°E</span><span class="small">IIM Mumbai, 2026 to 2030</span></li>
+</ol>
+
+<style>
+.two{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,4vw,56px);margin-top:44px}
+.two article{border-top:2px solid var(--ink);padding-top:18px}
+.two .yrs{float:right;color:var(--ink2)}
+.two p{margin-top:10px;color:var(--ink2);max-width:52ch}
+.two p strong{color:var(--ink);font-weight:600}
+.merge{display:block;width:100%;height:120px;margin-top:6px}
+.merge path{fill:none;stroke:var(--magenta);stroke-width:2;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:0}
+.js .merge path{stroke-dashoffset:1;transition:stroke-dashoffset 1.4s cubic-bezier(.6,0,.2,1)}
+.js .merge.seen path{stroke-dashoffset:0}
+.merge circle{fill:var(--magenta)}
+.aim{max-width:60ch;font:italic 500 clamp(1.35rem,2.6vw,1.8rem)/1.32 var(--display);margin:0 auto;text-align:left}
+.school{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(16px,3vw,40px);margin-top:48px;padding-top:22px;border-top:1px solid var(--line)}
+.school strong{display:block;font-weight:600}
+@media (max-width:760px){.two,.school{grid-template-columns:1fr}.merge{display:none}.aim{margin-top:30px}}
+</style>
+<section class="sec" id="study"><div class="wrap">
+  <h2>Two degrees at once</h2>
+  <p class="lede">One programme teaches me to frame a business problem. The other gives me the statistics and code to solve it.</p>
+  <div class="two">
+    <article><h3>IIM Mumbai <span class="small yrs num">2026 to 2030</span></h3>
+      <p><strong>Bachelor of Science, Digital Science and Business Management.</strong> I am one of 75 students in the institute's first undergraduate cohort, and my classmates elected me Class Representative.</p>
+      <p>First semester: linear algebra and calculus, statistics in R, Python, data structures and algorithms, data visualisation in Excel and Power BI, and principles of business management.</p></article>
+    <article><h3>IIT Madras <span class="small yrs num">2026 to 2030</span></h3>
+      <p><strong>Bachelor of Science, Data Science and Applications.</strong> An online degree I am taking at the same time. I am at the Foundation level and a member of Kanha House.</p>
+      <p>This term: Mathematics for Data Science I and Statistics for Data Science I. Later levels cover programming, databases and machine learning.</p></article>
+  </div>
+  <svg class="merge" viewBox="0 0 1000 120" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M180 0 C180 70 500 40 500 104"/><path pathLength="1" d="M820 0 C820 70 500 40 500 104"/><circle cx="500" cy="108" r="6"/></svg>
+  <p class="aim">I am aiming for work in supply chain and operations, and I am also exploring consulting, data science and digital transformation.</p>
+  <div class="school">
+    <div><strong>IIT Bombay, Educational Outreach</strong><span class="small">Certificate in Agentic AI for Innovation and Business, October 2026</span></div>
+    <div><strong>The New Cambridge International Public School, Dera Bassi</strong><span class="small">CBSE Class XII, 2026. First Class with Distinction</span></div>
+    <div><strong>The Gurukul, Zirakpur</strong><span class="small">CBSE Class X, 2024. First Class with Distinction</span></div>
+  </div>
+</div></section>
+
+<style>
+.work{background:linear-gradient(var(--water),color-mix(in srgb,var(--shoal) 45%,var(--water)) 12% 88%,var(--water))}
+.proj{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(22px,4vw,60px);align-items:start;padding-block:clamp(40px,6vw,72px);border-top:1px solid var(--line)}
+.proj:first-of-type{margin-top:44px}
+.proj .meta{color:var(--magenta);font-weight:600;font-size:.9rem;margin-bottom:8px}
+.proj p{margin-top:14px;color:var(--ink2);max-width:56ch}
+.proj ul.pts{margin-top:14px;display:grid;gap:8px;color:var(--ink2);max-width:56ch}
+.proj ul.pts li{padding-left:20px;position:relative}
+.proj ul.pts li::before{content:"";position:absolute;left:2px;top:.72em;width:9px;height:1.5px;background:var(--magenta)}
+.panel{background:var(--shoal);border-radius:22px;padding:clamp(18px,3vw,30px);position:relative}
+.panel h4,.panel .h4{margin:0 0 4px;font:600 1rem var(--body)}
+.panel .note{font-size:.82rem;color:var(--ink2);margin-top:14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chip{font:600 .86rem var(--body);padding:8px 14px;border-radius:99px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer;transition:background .2s,color .2s,transform .15s}
+.chip:hover{transform:translateY(-1px)}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--water)}
+label.ctl{display:grid;grid-template-columns:1fr auto;gap:2px 12px;font-size:.9rem;margin-top:14px}
+label.ctl output{font-weight:700}
+input[type=range]{grid-column:1/-1;width:100%;accent-color:var(--magenta);height:28px;margin:0}
+@media (max-width:860px){.proj{grid-template-columns:1fr}}
+
+.bars{display:flex;align-items:flex-end;gap:6px;height:130px;margin-top:16px;border-bottom:1.5px solid var(--ink)}
+.bars i{flex:1;background:var(--ink2);border-radius:5px 5px 0 0;height:0;transition:height .6s cubic-bezier(.2,.9,.2,1),flex-grow .4s,background .3s,margin .4s;min-width:0}
+.bars i:first-child{background:var(--magenta)}
+.bars i.off{flex-grow:0;margin-left:-6px}
+.gauge{position:relative;height:16px;margin-top:38px}
+.gauge i{position:absolute;inset:0;border-radius:99px;background:linear-gradient(90deg,var(--ok) 0 15%,var(--warn) 15% 25%,var(--bad) 25% 100%)}
+.gauge b{position:absolute;top:-30px;left:0;transform:translateX(-50%);transition:left .7s cubic-bezier(.3,1.4,.4,1);font:700 .9rem var(--body);white-space:nowrap}
+.gauge b::after{content:"";position:absolute;left:50%;top:22px;width:3px;height:30px;margin-left:-1.5px;background:var(--ink);border-radius:2px}
+.gticks{display:flex;justify-content:space-between;font-size:.76rem;color:var(--ink2);margin-top:8px;position:relative;height:1.2em}
+.gticks span{position:absolute;transform:translateX(-50%)}
+.gauge b::after{z-index:1}
+@media (max-width:560px){.gticks .t15{display:none}}
+.verdict{margin-top:16px;font:italic 500 1.5rem/1.3 var(--display)}
+</style>
+<section class="sec work" id="work"><div class="wrap">
+  <h2>Things I have built</h2>
+  <p class="lede">All of this is from my first semester. Three of the projects have a small working sketch you can try.</p>
+
+  <article class="proj">
+    <div>
+      <p class="meta">Python capstone at IIM Mumbai, September 2026 to now</p>
+      <h3>Aayaatra, an import-dependence analyser</h3>
+      <p>Aayaatra measures how concentrated India's imports of energy, fertiliser and food are across supplier countries. The name joins <em>aayaat</em>, import, and <em>yatra</em>, journey.</p>
+      <ul class="pts">
+        <li>Scores each sector with the Herfindahl-Hirschman Index and bands it: below 1,500 unconcentrated, 1,500 to 2,500 moderate, above 2,500 severe.</li>
+        <li>Flags any month that moves 60% or more against the average of the three months before it.</li>
+        <li>Models a disruption: for a chosen supplier, cut and duration, it works out the volume at risk, what other suppliers could replace, and the gap left over.</li>
+        <li>Grades every claim in an evidence register, so only verified claims reach a briefing.</li>
+      </ul>
+      <p>It is object-oriented Python with unit tests, and it runs on synthetic demonstration data: 3 sectors, 11 commodities and 26 partner countries. The first phase was reviewed as excellent. I am now growing it into a personal project on real public trade data.</p>
+    </div>
+    <div class="panel" id="hhi">
+      <h4>Try the formula behind it</h4>
+      <p class="small">Square each supplier's share and add the squares.</p>
+      <div class="chips" role="group" aria-label="Examples">
+        <button class="chip" data-n="5" data-s="20" aria-pressed="true">Five equal suppliers</button>
+        <button class="chip" data-n="5" data-s="60" aria-pressed="false">One dominant supplier</button>
+        <button class="chip" data-n="8" data-s="12.5" aria-pressed="false">Eight equal suppliers</button>
+      </div>
+      <div class="bars" id="hhiBars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <label class="ctl" for="hhiS">Largest supplier's share <output id="hhiSo">20%</output><input type="range" id="hhiS" min="20" max="95" step="0.5" value="20"></label>
+      <label class="ctl" for="hhiN">Number of suppliers <output id="hhiNo">5</output><input type="range" id="hhiN" min="2" max="10" step="1" value="5"></label>
+      <div class="gauge" aria-hidden="true"><i></i><b id="hhiPin" class="num">2,000</b></div>
+      <div class="gticks" aria-hidden="true"><span style="left:0;transform:none">0</span><span class="t15" style="left:15%">1,500</span><span style="left:25%">2,500</span><span style="left:100%;transform:translateX(-100%)">10,000</span></div>
+      <p class="verdict" id="hhiV" aria-live="polite">HHI 2,000: moderately concentrated</p>
+      <p class="note">Illustrative shares, not trade data. The other suppliers split the remainder equally.</p>
+    </div>
+  </article>
+
+<style>
+#net{width:100%;height:320px;display:block;border-radius:14px;cursor:pointer;touch-action:manipulation}
+.cols{display:grid;grid-template-columns:repeat(4,1fr);font-size:.78rem;color:var(--ink2);margin-top:10px;text-align:center}
+.cols span:first-child{text-align:left}.cols span:last-child{text-align:right}
+</style>
+  <article class="proj">
+    <div>
+      <p class="meta">anyLogistix and AnyLogic at IIM Mumbai, November 2026 to now</p>
+      <h3>Simulating a chipmaker's supply chain</h3>
+      <p>A faculty member asked me to rebuild a global semiconductor company's high-volume manufacturing chain in anyLogistix from a flow map, on dummy data.</p>
+      <ul class="pts">
+        <li>The first model had 3 supplier groups, 3 factories running 5 lines, 2 distribution centres, 8 regional markets and 10 products over a 25-week horizon.</li>
+        <li>I ran a baseline and a variation experiment on a reorder point, tracking service, lead time, cost, inventory and line utilisation.</li>
+        <li>That work led to my selection onto the institute's live project with the company, alongside an MBA student and three faculty members.</li>
+        <li>I then rebuilt the chain in AnyLogic to test what happens when a supplier closes, a lead time stretches or an air route is blocked.</li>
+      </ul>
+    </div>
+    <div class="panel">
+      <h4>Close a site and watch the flow</h4>
+      <p class="small">Click a supplier, factory or distribution centre, or use the buttons.</p>
+      <canvas id="net" role="img" aria-label="An animated network of three suppliers, three factories, two distribution centres and eight markets."></canvas>
+      <div class="cols" aria-hidden="true"><span>Suppliers</span><span>Factories</span><span>Distribution</span><span>Markets</span></div>
+      <div class="chips" role="group" aria-label="Close a site">
+        <button class="chip" data-node="s0" aria-pressed="false">Close a supplier</button>
+        <button class="chip" data-node="f1" aria-pressed="false">Close a factory</button>
+        <button class="chip" data-node="d0" aria-pressed="false">Close a distribution centre</button>
+        <button class="chip" id="netReset">Reopen all</button>
+      </div>
+      <p class="verdict" id="netV" aria-live="polite">8 of 8 markets supplied</p>
+      <p class="note">A sketch of the idea only. It is not the project model and uses no company data.</p>
+    </div>
+  </article>
+
+<style>
+#dots{width:100%;display:block;aspect-ratio:66/36}
+.big{font:500 clamp(3.4rem,8vw,5.6rem)/1 var(--display);font-variant-numeric:lining-nums tabular-nums;letter-spacing:-.02em}
+</style>
+  <article class="proj">
+    <div>
+      <p class="meta">Power BI, November 2026</p>
+      <h3>A loan-book dashboard for an NBFC case</h3>
+      <p>For a six-member group project on Bharat Finserv, a non-banking lender, I built the whole multi-page Power BI dashboard and the findings report myself, working from a cleaned and verified file of loan records.</p>
+      <p>I have turned the credit-risk findings into a long-form article, scheduled for 18 December 2026.</p>
+    </div>
+    <div class="panel">
+      <p class="big"><span id="dotsN" class="num">2,376</span></p>
+      <h4>loan records, one dot each</h4>
+      <canvas id="dots" aria-hidden="true"></canvas>
+    </div>
+  </article>
+
+<style>
+.loan-out{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:6px}
+.loan-out div{background:var(--water);border-radius:12px;padding:10px 12px}
+.loan-out b{display:block;font:500 clamp(1.25rem,2.6vw,1.7rem)/1.1 var(--display);font-variant-numeric:lining-nums tabular-nums}
+#emiChart{width:100%;height:auto;display:block;margin-top:14px;border-radius:10px;overflow:hidden}
+#emiChart .pi{fill:var(--magenta)}#emiChart .pp{fill:var(--ink)}
+.key{display:flex;gap:16px;font-size:.8rem;color:var(--ink2);margin-top:8px}
+.key i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+@media (max-width:420px){.loan-out{grid-template-columns:1fr 1fr}}
+</style>
+  <article class="proj">
+    <div>
+      <p class="meta">Excel, November 2026</p>
+      <h3>An education-loan model</h3>
+      <p>A five-sheet Excel model for any loan: the full amortization schedule, each instalment split into interest and principal, a rate by tenure sensitivity table, and a what-if for prepayments.</p>
+      <p>The sketch here runs the same core calculation. It opens on the loan from my post about the true cost of education-loan interest.</p>
+    </div>
+    <div class="panel" id="loan">
+      <div class="loan-out">
+        <div><span class="small">Monthly instalment</span><b id="emiV">₹26,430</b></div>
+        <div><span class="small">Total interest</span><b id="intV">₹11.72 lakh</b></div>
+        <div><span class="small">Interest per ₹100 borrowed</span><b id="perV">₹59</b></div>
+      </div>
+      <svg id="emiChart" viewBox="0 0 600 170" preserveAspectRatio="none" role="img" aria-label="Each instalment over the life of the loan, split into interest and principal."><rect class="pp" width="600" height="170"/><path class="pi" id="emiPath" d=""/></svg>
+      <div class="key" aria-hidden="true"><span><i style="background:var(--magenta)"></i>Interest in each instalment</span><span><i style="background:var(--ink)"></i>Principal</span></div>
+      <label class="ctl" for="lP">Loan amount <output id="lPo">₹20 lakh</output><input type="range" id="lP" min="2" max="50" step="1" value="20"></label>
+      <label class="ctl" for="lR">Interest rate a year <output id="lRo">10%</output><input type="range" id="lR" min="6" max="16" step="0.25" value="10"></label>
+      <label class="ctl" for="lY">Years to repay <output id="lYo">10</output><input type="range" id="lY" min="2" max="20" step="1" value="10"></label>
+    </div>
+  </article>
+
+<style>
+.more{margin-top:8px;border-top:1px solid var(--line)}
+.more li{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr) auto;gap:8px clamp(16px,3vw,40px);padding:22px 0;border-bottom:1px solid var(--line);position:relative;align-items:baseline}
+.more li::after{content:"";position:absolute;left:0;bottom:-1px;height:2px;width:100%;background:var(--magenta);transform:scaleX(0);transform-origin:0 50%;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.more li:hover::after{transform:scaleX(1)}
+.more strong{font:600 1.3rem/1.3 var(--display)}
+.more p{color:var(--ink2)}
+.more .when{white-space:nowrap}
+.sub{margin-top:clamp(44px,6vw,72px)}
+@media (max-width:760px){.more li{grid-template-columns:1fr}}
+</style>
+  <h3 class="sub">Reports and systems</h3>
+  <ul class="more" style="margin-top:20px">
+    <li><strong>ISO 50001 in the Indian cement industry</strong><p>A research report on energy management, with case studies of Dalmia Cement, Shree Cement and UltraTech, 13 tables and my own diagrams. It earned me a place in IIM Mumbai's Bureau of Indian Standards Student Chapter after an interview.</p><span class="small when num">Nov 2026</span></li>
+    <li><strong>AI-resistant assessment design</strong><p>Independent work for an Operations Management faculty member: assignments and exams where students use AI for insight, not copied answers, backed by four simulations and a working Python prototype.</p><span class="small when num">Nov to Dec 2026</span></li>
+    <li><strong>An AI-agent study system</strong><p>Scheduled AI agents connected to Google Sheets, Calendar, Gmail and Drive that run my study across two degrees: lecture recordings become notes and spaced-repetition quizzes, with deadlines tracked and a daily news briefing.</p><span class="small when num">Oct 2026 to now</span></li>
+  </ul>
+  <h3 class="sub">On the bench</h3>
+  <ul class="more" style="margin-top:20px">
+    <li><strong>India Trade Partner Dashboard</strong><p>Power BI, built only from Ministry of Commerce, RBI and MoSPI data: top partners, trade balance, commodity mix and five-year change.</p><span class="small when num">Planned for Jan 2027</span></li>
+    <li><strong>OEE and Line Efficiency Calculator</strong><p>Excel: availability, performance and quality with a loss breakdown, on illustrative data.</p><span class="small when num">Planned for Feb 2027</span></li>
+    <li><strong>Hardware System Diagnostics Engine</strong><p>Python: CPU, memory and disk monitoring with logging and alerts.</p><span class="small when">In progress</span></li>
+  </ul>
+</div></section>
+
+<style>
+.write{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(24px,5vw,72px);margin-top:44px;align-items:start}
+.arts li{padding:20px 0;border-top:1px solid var(--line)}
+.arts li:last-child{border-bottom:1px solid var(--line)}
+.arts strong{display:block;font:italic 600 1.45rem/1.3 var(--display)}
+.reach .row{margin-top:18px}
+.reach .row span{display:flex;justify-content:space-between;font-size:.9rem}
+.reach .row i{display:block;height:14px;border-radius:99px;background:var(--magenta);margin-top:6px;width:var(--w);transform-origin:0 50%}
+.reach .row.b i{background:var(--ink2)}
+.js .reach .row i{transform:scaleX(0);transition:transform 1.3s cubic-bezier(.2,.8,.2,1)}
+.js .reach.seen .row i{transform:none}
+@media (max-width:820px){.write{grid-template-columns:1fr}}
+</style>
+<section class="sec" id="writing"><div class="wrap">
+  <h2>Writing in public</h2>
+  <p class="lede">I write on LinkedIn about what I am building and seeing, for more than 900 followers.</p>
+  <div class="write">
+    <ul class="arts">
+      <li><strong>One Formula, Two Worlds: How the HHI Measures Both Market Power and Import Dependence</strong><span class="small">Article, December 2026. How one concentration formula serves both competition law and trade, and what it cannot tell you.</span></li>
+      <li><strong>Reading a Loan Book: What a Risk Dashboard Taught Me About Credit Scores</strong><span class="small">Article, scheduled for 18 December 2026.</span></li>
+      <li><strong>The true cost of education-loan interest, and Gulf remittances to India</strong><span class="small">Two posts, November 2026.</span></li>
+    </ul>
+    <div class="panel reach" id="reach">
+      <p class="big num" id="imp">13,600+</p>
+      <p class="h4">impressions on one post</p>
+      <p class="small" style="margin-top:6px">It covered smart manufacturing at Mitsubishi Electric's Talegaon plant and reached about twenty times as many people as my next-best post at the time.</p>
+      <div class="row" style="--w:100%"><span><b>Mitsubishi Electric visit</b><b class="num">13,629</b></span><i></i></div>
+      <div class="row b" style="--w:5.5%"><span>Next-best post<b class="num">748</b></span><i></i></div>
+      <p class="note">Figures as logged in November 2026.</p>
+    </div>
+  </div>
+</section>
+
+<style>
+.lead{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(24px,5vw,72px);margin-top:44px;align-items:center}
+#cohort{width:100%;height:auto;display:block;max-width:440px}
+#cohort line{stroke:var(--magenta);stroke-width:1;opacity:.14;animation:ping 3.2s var(--d) infinite}
+@keyframes ping{0%,70%,100%{opacity:.14}35%{opacity:.9}}
+#cohort circle{fill:var(--ink2)}
+#cohort circle.me{fill:var(--magenta)}
+.roles li{padding:18px 0;border-top:1px solid var(--line)}
+.roles strong{display:block;font:600 1.35rem/1.3 var(--display)}
+.roles p{color:var(--ink2);margin-top:4px}
+@media (max-width:820px){.lead{grid-template-columns:1fr}#cohort{max-width:300px}}
+</style>
+<section class="sec" id="lead" style="background:var(--shoal)"><div class="wrap">
+  <h2>Seventy-five classmates, one point of contact</h2>
+  <div class="lead">
+    <svg id="cohort" viewBox="-110 -110 220 220" role="img" aria-label="Seventy-five dots for the cohort, each linked to one highlighted dot at the centre."></svg>
+    <ul class="roles">
+      <li><strong>Elected Class Representative</strong><span class="small">IIM Mumbai, September 2026 to now</span><p>My classmates chose me as the link between the cohort, faculty and the programme office across six courses: schedules, deliverables, exam logistics and feedback. I collect the cohort's issues, raise them and see them through.</p></li>
+      <li><strong>Member, BIS Student Chapter</strong><span class="small">IIM Mumbai, November 2026 to now</span><p>Selected on a written report and an interview. I helped find and shortlist guest speakers for the chapter's lecture at Avartan, the institute's business festival.</p></li>
+      <li><strong>Founder of the cohort's LinkedIn group</strong><span class="small">2026 to now</span><p>I set up the community for the first undergraduate batch, with its identity, membership and guidelines.</p></li>
+    </ul>
+  </div>
+</div></section>
+
+<style>
+.tape{overflow:hidden;border-block:1px solid var(--line);padding:18px 0;margin-top:40px}
+.tape div{display:flex;gap:56px;width:max-content;animation:slide 38s linear infinite}
+.tape:hover div{animation-play-state:paused}
+.tape span{font:italic 500 clamp(1.8rem,4.4vw,3rem)/1 var(--display);white-space:nowrap;color:var(--ink)}
+.tape span:nth-child(even){color:var(--magenta)}
+@keyframes slide{to{transform:translateX(-50%)}}
+.seen-list{display:grid;grid-template-columns:repeat(3,1fr);gap:28px clamp(20px,4vw,48px);margin-top:44px}
+.seen-list strong{display:block;font-weight:600}
+.seen-list p{color:var(--ink2);margin-top:2px}
+@media (max-width:820px){.seen-list{grid-template-columns:1fr 1fr}}@media (max-width:520px){.seen-list{grid-template-columns:1fr}}
+</style>
+<section class="sec" id="rooms">
+  <div class="wrap"><h2>On the factory floor and in the room</h2>
+  <p class="lede">Plant visits and sessions from my first semester.</p></div>
+  <div class="tape" aria-hidden="true"><div>
+    <span>Mitsubishi Electric</span><span>C4i4 Lab</span><span>Palo Alto Networks</span><span>EY</span><span>SUD Life</span><span>ITC Yoga Bar</span><span>Hombale Films</span>
+    <span>Mitsubishi Electric</span><span>C4i4 Lab</span><span>Palo Alto Networks</span><span>EY</span><span>SUD Life</span><span>ITC Yoga Bar</span><span>Hombale Films</span>
+  </div></div>
+  <div class="wrap"><ul class="seen-list">
+    <li><strong>Mitsubishi Electric India, Talegaon</strong><span class="small">Plant visit, 15 October 2026</span><p>An electronics assembly line: solder-paste printing, component placement, OEE and e-F@ctory.</p></li>
+    <li><strong>C4i4 Lab, Pune</strong><span class="small">Lab visit, 15 October 2026</span><p>Industry 4.0 demonstrations with connected tools and smart-factory systems.</p></li>
+    <li><strong>Palo Alto Networks</strong><span class="small">Guest session</span><p>Quantum-safe security and "harvest now, decrypt later" threats.</p></li>
+    <li><strong>EY</strong><span class="small">Guest session</span><p>Agentic AI in business.</p></li>
+    <li><strong>SUD Life</strong><span class="small">Workshop</span><p>Agentic AI.</p></li>
+    <li><strong>ITC Yoga Bar and Hombale Films</strong><span class="small">Guest sessions</span><p>Brand building, and the business of film.</p></li>
+  </ul></div>
+</section>
+
+<style>
+.hon{margin-top:44px;border-top:2px solid var(--ink)}
+.hon li{display:grid;grid-template-columns:110px minmax(0,1fr);gap:8px 24px;padding:22px 0;border-bottom:1px solid var(--line)}
+.hon .yr{font:600 1.35rem/1.3 var(--display);color:var(--magenta);font-variant-numeric:lining-nums}
+.hon strong{font:600 1.35rem/1.3 var(--display);display:block}
+.hon p{color:var(--ink2);margin-top:4px;max-width:66ch}
+@media (max-width:560px){.hon li{grid-template-columns:1fr}}
+</style>
+<section class="sec" id="honours" style="padding-top:0"><div class="wrap">
+  <h2>Honours</h2>
+  <ul class="hon">
+    <li><span class="yr">2026</span><div><strong>Qualified the UPSC NDA and NA (I) written examination</strong><p>The national written exam for the 157th course, in mathematics and general ability.</p></div></li>
+    <li><span class="yr">2023–24</span><div><strong>Gold Medal and State Rank 2, Punjab</strong><p>Unified International English Olympiad, in Class X.</p></div></li>
+    <li><span class="yr">2022–23</span><div><strong>State Excellence Medals in Mathematics and Science</strong><p>SilverZone Olympiads, in Class IX. First in class in all five papers, with State Rank 5 in STEM Innovation, State Rank 7 in the Smart Kid G.K. Olympiad and State Rank 35 in Reasoning and Aptitude.</p></div></li>
+    <li><span class="yr">2018</span><div><strong>Taekwondo, Green-1 belt</strong><p>Taekwondo Martial Arts Academy, Jeddah.</p></div></li>
+  </ul>
+</div></section>
+
+<style>
+.tools{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(24px,5vw,72px);margin-top:44px;align-items:start}
+.kit li{display:grid;grid-template-columns:150px minmax(0,1fr);gap:6px 20px;padding:14px 0;border-top:1px solid var(--line)}
+.kit strong{font-weight:600}.kit span{color:var(--ink2)}
+.tongues{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.tongues li{background:var(--water);border-radius:14px;padding:14px 12px;animation:glow 9s calc(var(--i)*1s) infinite}
+.tongues b{display:block;font:600 1.35rem/1.3 var(--display);min-height:1.4em}
+@keyframes glow{0%,11%,100%{background:var(--water);color:var(--ink)}3%,8%{background:var(--magenta);color:var(--water)}}
+.tongues li span{font-size:.8rem;opacity:.8}
+@media (max-width:820px){.tools{grid-template-columns:1fr}}@media (max-width:520px){.kit li{grid-template-columns:1fr}}
+</style>
+<section class="sec" id="tools" style="background:var(--shoal)"><div class="wrap">
+  <h2>Tools and languages</h2>
+  <div class="tools">
+    <ul class="kit">
+      <li><strong>Programming</strong><span>Python with pandas, NumPy, Matplotlib, object-oriented design and unittest. R and RStudio.</span></li>
+      <li><strong>Analytics</strong><span>Excel financial models, sensitivity tables and pivots. Power BI. Familiar with SQL and Tableau.</span></li>
+      <li><strong>Methods</strong><span>Concentration analysis with the HHI, descriptive and inferential statistics, loan amortization, break-even and payback, OEE, takt time and Little's law.</span></li>
+      <li><strong>Simulation</strong><span>anyLogistix for supply-chain modelling, and AnyLogic. Learning SAP.</span></li>
+      <li><strong>Automation</strong><span>Agentic AI workflows connected to Google Workspace.</span></li>
+      <li><strong>Away from the desk</strong><span>Geopolitics and foreign affairs, India's services economy, quantum technology, acoustic guitar and harmonica.</span></li>
+    </ul>
+    <div>
+      <ul class="tongues" aria-label="Languages">
+        <li style="--i:0"><b lang="en">Hello</b><span>English, native</span></li>
+        <li style="--i:1"><b lang="hi">नमस्ते</b><span>Hindi, native</span></li>
+        <li style="--i:2"><b lang="pa">ਨਮਸਕਾਰ</b><span>Punjabi, native</span></li>
+        <li style="--i:3"><b lang="fr">Bonjour</b><span>French, daily study</span></li>
+        <li style="--i:4"><b lang="de">Hallo</b><span>German, elementary</span></li>
+        <li style="--i:5"><b lang="ar" dir="rtl">مرحبا</b><span>Arabic, elementary</span></li>
+        <li style="--i:6"><b lang="ur" dir="rtl">آداب</b><span>Urdu, elementary</span></li>
+        <li style="--i:7"><b lang="ta">வணக்கம்</b><span>Tamil, elementary</span></li>
+        <li style="--i:8"><b lang="si">ආයුබෝවන්</b><span>Sinhala, elementary</span></li>
+      </ul>
+    </div>
+  </div>
+</div></section>
+
+<style>
+.hello{text-align:left}
+.hello h2{font-size:clamp(3.2rem,11vw,8rem);min-height:1.15em}
+.hello h2 span{display:inline-block;transition:opacity .35s,transform .35s}
+.hello h2 span.out{opacity:0;transform:translateY(.25em)}
+.links{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px;align-items:center}
+.mail{font:500 clamp(1.3rem,3.4vw,2rem)/1.3 var(--display);margin-top:26px;word-break:break-word}
+.mail a{text-decoration-color:var(--magenta);text-underline-offset:6px}
+footer{padding:28px 0 44px;color:var(--ink2);font-size:.84rem;border-top:1px solid var(--line);margin-top:clamp(56px,8vw,96px)}
+</style>
+<section class="sec hello" id="hello" style="padding-bottom:0"><div class="wrap">
+  <h2 aria-label="Hello"><span id="greet">Hello</span></h2>
+  <p class="lede">I am open to internships, live projects and research assistance, and I am always glad to talk to people who work in supply chains, operations and data.</p>
+  <p class="mail"><a href="mailto:kartikeya.k.solanki@gmail.com">kartikeya.k.solanki@gmail.com</a></p>
+  <div class="links">
+    <button class="btn" id="copy" type="button">Copy email address</button>
+    <a class="btn quiet" href="https://www.linkedin.com/in/kartikeyasolanki" target="_blank" rel="noopener">LinkedIn</a>
+    <a class="btn quiet" href="https://github.com/kartikeyasolanki" target="_blank" rel="noopener">GitHub</a>
+  </div>
+  <footer>Kartikeya Solanki, IIM Mumbai. Last updated December 2026. The chart is a simplified sketch and not for navigation.</footer>
+</div></section>
+
+<script>
+(function(){
+'use strict';
+var root=document.documentElement;root.classList.add('js');
+var still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+var $=function(s){return document.querySelector(s)};
+function css(n){return getComputedStyle(root).getPropertyValue(n).trim()}
+var C={};function readC(){['water','shoal','land','coast','ink','ink2','line','magenta','ok','warn','bad'].forEach(function(k){C[k]=css('--'+k)})}
+readC();
+var themeSubs=[];function onTheme(){readC();themeSubs.forEach(function(f){f()})}
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',onTheme);
+new MutationObserver(onTheme).observe(root,{attributes:true,attributeFilter:['data-theme']});
+function seen(el,fn,th){if(!('IntersectionObserver' in window)){fn();return}
+  var o=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){o.disconnect();fn()}})},{threshold:th||.3});o.observe(el)}
+function live(el,on,off){if(!('IntersectionObserver' in window)){on();return}
+  new IntersectionObserver(function(es){es.forEach(function(e){e.isIntersecting?on():off()})}).observe(el)}
+var IN=function(n){return Math.round(n).toLocaleString('en-IN')};
+function ease(t){return t<0?0:t>1?1:1-Math.pow(1-t,3)}
+function count(el,to,ms,fmt){if(still){el.textContent=fmt(to);return}var t0=performance.now();(function f(t){var p=ease((t-t0)/ms);el.textContent=fmt(to*p);if(p<1)requestAnimationFrame(f)})(t0)}
+
+/* ---------- hero chart ---------- */
+(function(){
+var cv=$('#chart'),x=cv.getContext('2d'),W,H,D,k,ky,lon0,lat0,x0,y0,wide,over,hot=-1,px=0,py=0,tx=0,ty=0,t0=0,run=false;
+var CITY=[['Dhaka',90.41,23.81,'r',-10,-14],['Colombo',79.86,6.93,'r',-14,16],['Jeddah',39.19,21.49,'r',-14,5],['Chandigarh',76.78,30.73,'l',13,-8],['Mumbai',72.88,19.08,'r',-14,5]];
+var CTRL=[[91,11],[58,5.5],[55,35],[71.2,25.4]];
+var MAIN=[[-5.9,35.8],[-2,35.1],[1,36.4],[5,36.8],[9.8,37.3],[11,37],[10.6,35.6],[10.1,34.3],[11.2,33.3],[13,32.9],[15.3,32.3],[19,30.3],[20,32.2],[23,32.6],[25.2,31.6],[29,30.9],[31,31.5],[32.3,31.2],[34.2,31.3],[35,32.8],[35.8,34.6],[36,36.5],[34,36.2],[32.5,36.1],[30.6,36.4],[28.5,36.7],[27.4,37.6],[27,50],[125,50],[125,10],[109,11.5],[105,8.6],[104.8,10.4],[103,11.2],[102,12.5],[100.9,13.4],[100,13.4],[99.9,11.5],[99.2,9.3],[100.5,7.2],[102.2,6.2],[103.4,4.3],[103.5,2.4],[104.2,1.4],[103.5,1.3],[101.3,2.9],[100.4,5.4],[99.7,6.8],[98.3,7.9],[98.6,10],[98.6,12.5],[97.7,15],[97.6,16.5],[96.9,17],[96.2,16.4],[95.3,15.8],[94.3,16],[94.5,18],[93.5,19.8],[92.3,21],[91.8,22.3],[91,22.6],[90.5,22],[89.5,21.7],[88.2,21.6],[87.2,21.5],[86.8,20.7],[85.8,19.8],[85.1,19.3],[84.1,18.3],[83.3,17.7],[82.3,16.7],[81.2,16],[80.3,15.5],[80.1,14.5],[80.3,13.1],[79.9,12],[79.85,10.3],[79.1,9.3],[78.2,8.9],[77.55,8.08],[76.9,8.5],[76.25,9.95],[75.8,11.25],[74.85,12.9],[74.1,14.8],[73.8,15.5],[73.3,17],[72.85,18.9],[72.8,20.2],[72.6,21.2],[72.5,22.2],[72.1,21.1],[71,20.75],[70,21],[69.2,22.2],[70.2,22.9],[68.8,23.2],[68.2,23.7],[67.4,24.3],[67,24.85],[66.5,25.4],[64.5,25.2],[62.3,25.1],[61.4,25.1],[59,25.4],[57.3,25.7],[56.9,27.1],[56.3,27.2],[54.5,26.6],[52.6,27.4],[51.4,27.9],[50.8,28.9],[50.1,30.1],[48.8,30.3],[48,29.9],[47.9,29.4],[48.7,28],[50.1,26.6],[50.6,25.4],[50.8,24.8],[50.85,25.6],[51.2,26.1],[51.6,25.3],[51.5,24.5],[52.6,24.2],[54.4,24.4],[55.3,25.3],[56.1,26.05],[56.4,25],[56.6,24.4],[58.6,23.6],[59.8,22.5],[58.8,20.6],[57.7,19],[57,18],[55,17],[54.1,17],[52.2,16],[49.1,14.5],[45,12.8],[43.5,12.7],[43.2,13.3],[42.9,14.8],[42.5,16.9],[41,19.1],[39.2,21.5],[38.1,24.1],[36.6,26.2],[35.3,27.9],[34.95,29.5],[34.4,28],[34.3,27.75],[33.6,28.3],[32.6,29.95],[32.4,29.6],[33.8,27.3],[35.5,24],[37.2,21],[37.2,19.6],[38.6,18],[39.5,15.6],[41.2,14.6],[42.4,13.2],[43.3,12.4],[43.15,11.6],[44.3,10.4],[45,10.4],[47,11.2],[48.9,11.3],[51.3,11.85],[51.2,10.4],[50.1,8],[49,6],[47.5,4],[46,2.6],[45.3,2.05],[42.5,-0.35],[40.9,-2.3],[39.7,-4.05],[39.3,-6.8],[39.6,-10],[40.5,-20],[11.8,-20],[12,-16],[13.6,-12],[13.3,-9],[12.2,-6],[11,-4],[9,-1],[9.5,0],[9.7,3.2],[8.5,4.5],[6,4.3],[4.5,6.3],[1,5.9],[-4,5.2],[-7.5,4.4],[-9.5,5.2],[-12.5,7.4],[-13.3,9],[-15,10.8],[-16.7,12.3],[-17.5,14.7],[-16.5,16],[-17,21],[-16,23.7],[-13,27.7],[-9.8,29.5],[-9.8,31.5],[-6.8,34]];
+var ISL=[[[79.85,9.8],[80.2,9.82],[80.9,8.95],[81.23,8.57],[81.75,7.7],[81.85,6.8],[81.1,6.15],[80.55,5.95],[80.2,6.03],[79.86,6.93],[79.83,7.95],[79.9,8.6],[80.05,9.3]],
+[[95.3,5.55],[97.5,5.2],[98.7,3.8],[100.4,2.2],[101.6,1.7],[103.3,.3],[104.5,-1.9],[106,-3.3],[105.9,-5.8],[104.6,-5.8],[102.3,-3.9],[100.4,-.95],[98.7,1.75],[97.2,3.2],[95.4,4.6]],
+[[53.4,12.45],[54.5,12.6],[54.4,12.3],[53.5,12.3]],[[32.3,35.05],[33,35.35],[34.6,35.7],[34,35],[33,34.6],[32.4,34.75]],[[23.5,35.3],[24.2,35.6],[25.7,35.3],[26.3,35.2],[26.2,35],[24.7,34.95],[23.6,35.2]]];
+var SEAS=[['Arabian Sea',63.5,15],['Bay of Bengal',88.6,15.2],['Indian Ocean',70,-.5]];
+function P(lo,la){return [x0+(lo-lon0)*k+px,y0-(la-lat0)*ky+py]}
+function fit(){var r=cv.getBoundingClientRect();if(!r.width)return;D=Math.min(window.devicePixelRatio||1,2);W=r.width;H=r.height;cv.width=W*D;cv.height=H*D;over=matchMedia('(min-width:1101px)').matches;wide=W>600;
+  var bx=over?[.36*W,.93*W,.12*H,.60*H]:[.12*W,.86*W,.16*H,.80*H];
+  k=Math.min((bx[1]-bx[0])/51.22,(bx[3]-bx[2])/23.8/1.057);ky=k*1.057;
+  lon0=39.19;lat0=30.73;x0=over?bx[1]-51.22*k:(bx[0]+bx[1]-51.22*k)/2;y0=(bx[2]+bx[3]-23.8*ky)/2;build()}
+var legs=[],total=0;
+function build(){legs=[];total=0;px=py=0;for(var i=0;i<4;i++){var a=P(CITY[i][1],CITY[i][2]),b=P(CITY[i+1][1],CITY[i+1][2]),c=P(CTRL[i][0],CTRL[i][1]),pts=[],L=0,prev=a;
+  for(var j=0;j<=48;j++){var t=j/48,u=1-t,p=[u*u*a[0]+2*u*t*c[0]+t*t*b[0],u*u*a[1]+2*u*t*c[1]+t*t*b[1]];L+=Math.hypot(p[0]-prev[0],p[1]-prev[1]);pts.push([p[0],p[1],L]);prev=p}
+  legs.push({pts:pts,len:L});total+=L}}
+function poly(a){x.beginPath();for(var i=0;i<a.length;i++){var p=P(a[i][0],a[i][1]);i?x.lineTo(p[0],p[1]):x.moveTo(p[0],p[1])}x.closePath()}
+function along(d){for(var i=0;i<4;i++){var g=legs[i];if(d<=g.len||i===3){for(var j=1;j<g.pts.length;j++){if(g.pts[j][2]>=d||j===g.pts.length-1){var a=g.pts[j-1],b=g.pts[j],f=(d-a[2])/((b[2]-a[2])||1);f=f<0?0:f>1?1:f;return [a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f]}}}d-=g.len}}
+function routeTo(d){x.beginPath();var rem=d;for(var i=0;i<4&&rem>0;i++){var g=legs[i];x.moveTo(g.pts[0][0]+px,g.pts[0][1]+py);for(var j=1;j<g.pts.length;j++){if(g.pts[j][2]>rem){var a=g.pts[j-1],b=g.pts[j],f=(rem-a[2])/(b[2]-a[2]);x.lineTo(a[0]+(b[0]-a[0])*f+px,a[1]+(b[1]-a[1])*f+py);break}x.lineTo(g.pts[j][0]+px,g.pts[j][1]+py)}rem-=g.len}}
+function draw(now){
+  var T=still?1e6:now-t0,fade=ease(T/800);
+  px+=(tx-px)*.06;py+=(ty-py)*.06;
+  x.setTransform(D,0,0,D,0,0);x.fillStyle=C.water;x.fillRect(0,0,W,H);
+  x.globalAlpha=fade;
+  x.lineJoin='round';x.strokeStyle=C.shoal;x.lineWidth=Math.max(10,k*1.3);poly(MAIN);x.stroke();ISL.forEach(function(a){poly(a);x.stroke()});
+  x.fillStyle=C.land;x.strokeStyle=C.coast;x.lineWidth=1;poly(MAIN);x.fill();x.stroke();ISL.forEach(function(a){poly(a);x.fill();x.stroke()});
+  x.strokeStyle=C.ink2;x.globalAlpha=.16*fade;x.lineWidth=1;x.font='11px "Schibsted Grotesk",sans-serif';x.fillStyle=C.ink2;
+  for(var lo=-20;lo<=120;lo+=10){var a=P(lo,0)[0];if(a<0||a>W)continue;x.beginPath();x.moveTo(a,0);x.lineTo(a,H);x.stroke();x.globalAlpha=.6*fade;x.textAlign='left';x.fillText(lo+'°E',a+4,14);x.globalAlpha=.16*fade}
+  for(var la=-20;la<=50;la+=10){var b=P(0,la)[1];if(b<0||b>H)continue;x.beginPath();x.moveTo(0,b);x.lineTo(W,b);x.stroke();x.globalAlpha=.6*fade;x.textAlign='right';x.fillText(la===0?'0°':Math.abs(la)+(la>0?'°N':'°S'),W-6,b-4);x.globalAlpha=.16*fade}
+  x.globalAlpha=.5*fade;x.fillStyle=C.ink2;x.textAlign='center';x.font='italic 500 '+(wide?17:12)+'px "Bodoni Moda",Georgia,serif';
+  SEAS.forEach(function(s,i){if(!wide&&i>1)return;var p=P(s[1],s[2]);x.save();x.translate(p[0],p[1]);x.fillText(s[0],0,0);x.restore()});
+  /* compass */
+  var cp=P(88.5,over?2.5:3.6),R=wide?44:22,spin=still?0:(1-ease(T/2200))*-1.6+Math.sin(now/2600)*.02;
+  x.save();x.translate(cp[0],cp[1]);x.rotate(spin);x.globalAlpha=.75*fade;x.strokeStyle=C.magenta;x.fillStyle=C.magenta;x.lineWidth=1;
+  x.beginPath();x.arc(0,0,R,0,7);x.stroke();x.beginPath();x.arc(0,0,R*.72,0,7);x.stroke();
+  for(var i=0;i<36;i++){var an=i*Math.PI/18,l=i%9===0?R*.28:i%3===0?R*.16:R*.08;x.beginPath();x.moveTo(Math.sin(an)*R,-Math.cos(an)*R);x.lineTo(Math.sin(an)*(R-l),-Math.cos(an)*(R-l));x.stroke()}
+  x.beginPath();x.moveTo(0,-R*.66);x.lineTo(R*.1,0);x.lineTo(0,R*.66);x.lineTo(-R*.1,0);x.closePath();x.stroke();x.beginPath();x.moveTo(0,-R*.66);x.lineTo(R*.1,0);x.lineTo(-R*.1,0);x.closePath();x.fill();
+  if(wide){x.font='600 11px "Schibsted Grotesk",sans-serif';x.textAlign='center';x.fillText('N',0,-R-6)}
+  x.restore();
+  /* scale bar */
+  if(over){var sl=500/111.32*ky,sx=W-40-sl,sy=H-34;x.globalAlpha=.8*fade;x.strokeStyle=C.ink;x.fillStyle=C.ink;x.lineWidth=1.5;x.beginPath();x.moveTo(sx,sy-5);x.lineTo(sx,sy);x.lineTo(sx+sl,sy);x.lineTo(sx+sl,sy-5);x.moveTo(sx+sl/2,sy-3);x.lineTo(sx+sl/2,sy);x.stroke();x.font='11px "Schibsted Grotesk",sans-serif';x.textAlign='center';x.fillText('500 km',sx+sl/2,sy+15)}
+  /* route */
+  var prog=still?1:ease((T-700)/3200),d=total*prog,cum=0;
+  x.globalAlpha=1;x.lineCap='round';
+  if(prog>0){x.strokeStyle=C.magenta;x.lineWidth=wide?2.4:1.8;x.setLineDash([]);routeTo(d);x.stroke();
+    if(prog>=1&&!still){x.strokeStyle=C.water;x.lineWidth=wide?1.4:1;x.setLineDash([2,14]);x.lineDashOffset=-now/45;routeTo(total);x.stroke();x.setLineDash([]);
+      var q=along(((now/9)%(total+160))-0);if(q&&((now/9)%(total+160))<total){x.fillStyle=C.magenta;x.beginPath();x.arc(q[0]+px,q[1]+py,wide?5:3.5,0,7);x.fill();x.globalAlpha=.25;x.beginPath();x.arc(q[0]+px,q[1]+py,wide?11:7,0,7);x.fill();x.globalAlpha=1}}}
+  for(var i=0;i<5;i++){var c=CITY[i],p=P(c[1],c[2]),on=prog>=1?1:ease((d-cum+10)/36);if(i<4)cum+=legs[i].len;if(on<=0)continue;
+    var r=(wide?9:6.5)*on*(hot===i?1.35:1);
+    if(i===4&&!still&&prog>=1){var w=(now/1600)%1;x.globalAlpha=(1-w)*.5;x.strokeStyle=C.magenta;x.lineWidth=1.5;x.beginPath();x.arc(p[0],p[1],r+w*22,0,7);x.stroke();x.globalAlpha=1}
+    x.fillStyle=C.magenta;x.beginPath();x.arc(p[0],p[1],r,0,7);x.fill();x.strokeStyle=C.water;x.lineWidth=2;x.stroke();
+    x.fillStyle=C.water;x.font='700 '+(wide?10:8)+'px "Schibsted Grotesk",sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText(i+1,p[0],p[1]+.5);x.textBaseline='alphabetic';
+    var nar=!wide&&i===2;x.globalAlpha=on;x.textAlign=nar?'left':c[3]==='r'?'right':'left';x.font='600 '+(wide?20:13)+'px "Bodoni Moda",Georgia,serif';
+    var lx=nar?p[0]-8:p[0]+c[4]*(wide?1:.7),ly=nar?p[1]+20:p[1]+c[5]*(wide?1:.7);x.lineWidth=4;x.strokeStyle=C.water;x.strokeText(c[0],lx,ly);x.fillStyle=C.ink;x.fillText(c[0],lx,ly);x.globalAlpha=1}
+  if(run&&!still)requestAnimationFrame(draw)}
+function start(){if(run)return;run=true;if(!t0)t0=performance.now();requestAnimationFrame(draw)}
+fit();themeSubs.push(function(){if(!run||still)draw(performance.now())});
+if('ResizeObserver' in window)new ResizeObserver(function(){fit();if(!run||still)draw(performance.now())}).observe(cv);
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){if(!run||still)draw(performance.now())});
+if(still){draw(0)}else{live(cv,start,function(){run=false});
+  cv.parentNode.parentNode.addEventListener('pointermove',function(e){if(e.pointerType==='touch')return;tx=(e.clientX/W-.5)*-10;ty=(e.clientY/H-.5)*-8})}
+document.querySelectorAll('#legs li').forEach(function(li){li.addEventListener('pointerenter',function(){hot=+li.dataset.c;if(still)draw(0)});li.addEventListener('pointerleave',function(){hot=-1;if(still)draw(0)})});
+})();
+
+/* ---------- rail + progress ---------- */
+(function(){
+var S=[['start','Start'],['study','Study'],['work','Work'],['writing','Writing'],['lead','Responsibility'],['rooms','Industry'],['honours','Honours'],['tools','Tools'],['hello','Hello']];
+var rail=$('#rail'),bar=$('#bar'),n=S.length,h=1000,d='M22 0';
+for(var i=1;i<n;i++){var y0=(i-1)/(n-1)*h,y1=i/(n-1)*h,dx=i%2?16:-16;d+=' C'+(22+dx)+' '+(y0+h/(n-1)*.35)+' '+(22+dx)+' '+(y1-h/(n-1)*.35)+' 22 '+y1}
+rail.innerHTML='<svg viewBox="0 0 44 1000" preserveAspectRatio="none" aria-hidden="true"><path class="track" d="'+d+'"/><path class="done" id="railDone" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1" d="'+d+'"/></svg><i class="boat" id="boat" aria-hidden="true"></i>'+S.map(function(s,i){return '<a href="#'+s[0]+'" style="top:'+(i/(n-1)*100)+'%;--x:22px"><i></i><span>'+s[1]+'</span></a>'}).join('');
+var done=$('#railDone'),boat=$('#boat'),links=rail.querySelectorAll('a'),els=S.map(function(s){return document.getElementById(s[0])}),tick=false;
+function upd(){tick=false;var max=document.documentElement.scrollHeight-innerHeight,sy=scrollY,p=max>0?Math.min(1,sy/max):0;bar.style.transform='scaleX('+p+')';
+  var mid=sy+innerHeight*.45,f=0;for(var i=0;i<n;i++){var top=els[i].getBoundingClientRect().top+sy,nx=i<n-1?els[i+1].getBoundingClientRect().top+sy:document.documentElement.scrollHeight;if(mid>=top){f=i+Math.min(1,(mid-top)/(nx-top))}}
+  f=Math.min(n-1,f);if(p>.995)f=n-1;var fr=f/(n-1);done.style.strokeDashoffset=1-fr;
+  var L=done.getTotalLength(),pt=done.getPointAtLength(L*fr);boat.style.left=pt.x+'px';boat.style.top=(pt.y/10)+'%';
+  links.forEach(function(a,i){a.classList.toggle('on',i<=f+.02)});rail.classList.toggle('show',sy>els[1].getBoundingClientRect().top+sy-innerHeight*.6)}
+addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(upd)}},{passive:true});addEventListener('resize',upd);upd();
+})();
+
+/* ---------- small reveals ---------- */
+document.querySelectorAll('.merge,.reach').forEach(function(el){seen(el,function(){el.classList.add('seen')},.4)});
+seen($('#imp'),function(){count($('#imp'),13600,1400,function(v){return IN(Math.round(v/100)*100)+'+'})},.6);
+
+/* ---------- HHI ---------- */
+(function(){
+var s=$('#hhiS'),n=$('#hhiN'),bars=$('#hhiBars').children,pin=$('#hhiPin'),v=$('#hhiV'),chips=document.querySelectorAll('#hhi .chip'),cur=2000;
+function upd(){var N=+n.value,min=Math.ceil(100/N*2)/2;s.min=min;if(+s.value<min)s.value=min;var S=+s.value,rest=(100-S)/(N-1),h=S*S+(N-1)*rest*rest;
+  $('#hhiSo').textContent=(S%1?S.toFixed(1):S)+'%';$('#hhiNo').textContent=N;
+  for(var i=0;i<bars.length;i++){var sh=i===0?S:i<N?rest:0;bars[i].style.height=sh+'%';bars[i].classList.toggle('off',i>=N)}
+  pin.style.left=Math.min(100,h/100)+'%';
+  var from=cur,t0=performance.now();cur=h;if(still){pin.textContent=IN(h)}else{(function f(t){var p=ease((t-t0)/500);pin.textContent=IN(from+(h-from)*p);if(p<1&&cur===h)requestAnimationFrame(f)})(t0)}
+  var band=h<1500?['unconcentrated','ok']:h<=2500?['moderately concentrated','warn']:['severely concentrated','bad'];
+  v.textContent='HHI '+IN(h)+': '+band[0];v.style.color='var(--'+band[1]+')';
+  chips.forEach(function(c){c.setAttribute('aria-pressed',String(+c.dataset.n===N&&Math.abs(+c.dataset.s-S)<.01))})}
+s.addEventListener('input',upd);n.addEventListener('input',upd);
+chips.forEach(function(c){c.addEventListener('click',function(){n.value=c.dataset.n;s.min=Math.ceil(100/+c.dataset.n*2)/2;s.value=c.dataset.s;upd()})});
+for(var i=0;i<bars.length;i++)bars[i].style.height='0%';
+seen($('#hhi'),upd,.25);
+})();
+
+/* ---------- supply network ---------- */
+(function(){
+var cv=$('#net'),x=cv.getContext('2d'),W,H,D,nodes=[],edges=[],closed={},parts=[],run=false,last=0,v=$('#netV');
+function add(id,col,row,rows){nodes.push({id:id,col:col,row:row,rows:rows,t:id[0]})}
+for(var i=0;i<3;i++)add('s'+i,0,i,3);for(i=0;i<3;i++)add('f'+i,1,i,3);for(i=0;i<2;i++)add('d'+i,2,i,2);for(i=0;i<8;i++)add('m'+i,3,i,8);
+[['s0','f0'],['s0','f1'],['s1','f1'],['s1','f2'],['s2','f0'],['s2','f2'],['f0','d0'],['f1','d0'],['f1','d1'],['f2','d1']].forEach(function(e){edges.push(e)});
+for(i=0;i<8;i++)edges.push(['d'+(i<4?0:1),'m'+i]);
+var by={};nodes.forEach(function(n){by[n.id]=n});
+function place(){var r=cv.getBoundingClientRect();if(!r.width)return;D=Math.min(devicePixelRatio||1,2);W=r.width;H=r.height;cv.width=W*D;cv.height=H*D;
+  var xs=[.07,.36,.65,.94];nodes.forEach(function(n){n.x=xs[n.col]*W;n.y=n.col===3?(n.row+.5)/8*H:(.5+(n.row-(n.rows-1)/2)*(n.col===2?.44:.32))*H})}
+function solve(){nodes.forEach(function(n){n.on=false});nodes.forEach(function(n){if(n.t==='s')n.on=!closed[n.id]});
+  ['f','d','m'].forEach(function(t){nodes.forEach(function(n){if(n.t===t)n.on=!closed[n.id]&&edges.some(function(e){return e[1]===n.id&&by[e[0]].on})})});
+  var served=nodes.filter(function(n){return n.t==='m'&&n.on}).length,any=Object.keys(closed).some(function(k){return closed[k]});
+  v.textContent=served+' of 8 markets supplied'+(!any?'':served===8?': another site covers the gap':': this is a chokepoint');
+  v.style.color=served===8?'var(--ink)':'var(--bad)';
+  document.querySelectorAll('.chip[data-node]').forEach(function(c){c.setAttribute('aria-pressed',String(!!closed[c.dataset.node]))})}
+function toggle(id){closed[id]=!closed[id];solve();if(!run||still)draw(performance.now())}
+function shape(n,r){x.beginPath();if(n.t==='f')x.rect(n.x-r,n.y-r,r*2,r*2);else if(n.t==='d'){x.moveTo(n.x,n.y-r*1.3);x.lineTo(n.x+r*1.3,n.y);x.lineTo(n.x,n.y+r*1.3);x.lineTo(n.x-r*1.3,n.y);x.closePath()}else x.arc(n.x,n.y,r,0,7)}
+function draw(now){var dt=Math.min(60,now-last);last=now;x.setTransform(D,0,0,D,0,0);x.clearRect(0,0,W,H);
+  edges.forEach(function(e,i){var a=by[e[0]],b=by[e[1]],on=a.on&&!closed[b.id];x.strokeStyle=C.ink2;x.globalAlpha=on?.45:.18;x.lineWidth=1.2;x.setLineDash(on?[]:[3,5]);x.beginPath();x.moveTo(a.x,a.y);x.bezierCurveTo((a.x+b.x)/2,a.y,(a.x+b.x)/2,b.y,b.x,b.y);x.stroke();
+    if(on&&!still&&Math.random()<dt/(b.t==='m'?1500:700))parts.push({e:i,t:0})});
+  x.setLineDash([]);x.globalAlpha=1;x.fillStyle=C.magenta;
+  parts=parts.filter(function(p){var e=edges[p.e],a=by[e[0]],b=by[e[1]];if(!(a.on&&!closed[b.id]))return false;p.t+=dt/1400;if(p.t>=1)return false;var t=p.t,u=1-t,mx=(a.x+b.x)/2;
+    var X=u*u*u*a.x+3*u*u*t*mx+3*u*t*t*mx+t*t*t*b.x,Y=u*u*u*a.y+3*u*u*t*a.y+3*u*t*t*b.y+t*t*t*b.y;x.beginPath();x.arc(X,Y,2.6,0,7);x.fill();return true});
+  nodes.forEach(function(n){var r=n.t==='m'?5:n.t==='d'?10:9;shape(n,r);
+    if(closed[n.id]){x.fillStyle=C.shoal;x.fill();x.strokeStyle=C.bad;x.lineWidth=2;x.stroke();x.beginPath();x.moveTo(n.x-r*.7,n.y-r*.7);x.lineTo(n.x+r*.7,n.y+r*.7);x.moveTo(n.x+r*.7,n.y-r*.7);x.lineTo(n.x-r*.7,n.y+r*.7);x.stroke()}
+    else if(!n.on){x.fillStyle=C.shoal;x.fill();x.strokeStyle=C.bad;x.lineWidth=1.6;x.stroke()}
+    else{x.fillStyle=n.t==='m'?C.ok:C.ink;x.fill()}});
+  if(run&&!still)requestAnimationFrame(draw)}
+cv.addEventListener('click',function(e){var r=cv.getBoundingClientRect(),mx=e.clientX-r.left,my=e.clientY-r.top,best=null,bd=30;nodes.forEach(function(n){if(n.t==='m')return;var d=Math.hypot(n.x-mx,n.y-my);if(d<bd){bd=d;best=n}});if(best)toggle(best.id)});
+document.querySelectorAll('.chip[data-node]').forEach(function(c){c.addEventListener('click',function(){toggle(c.dataset.node)})});
+$('#netReset').addEventListener('click',function(){closed={};solve();if(!run||still)draw(performance.now())});
+place();solve();themeSubs.push(function(){if(!run||still)draw(performance.now())});
+if('ResizeObserver' in window)new ResizeObserver(function(){place();if(!run||still)draw(performance.now())}).observe(cv);
+if(still)draw(0);else live(cv,function(){if(!run){run=true;last=performance.now();requestAnimationFrame(draw)}},function(){run=false});
+})();
+
+/* ---------- 2,376 dots ---------- */
+(function(){
+var cv=$('#dots'),x=cv.getContext('2d'),W,H,D,t0=0,done=false;
+function size(){var r=cv.getBoundingClientRect();if(!r.width)return false;D=Math.min(devicePixelRatio||1,2);W=r.width;H=r.height;cv.width=W*D;cv.height=H*D;return true}
+function draw(now){var p=still||done?1:Math.min(1,(now-t0)/1800);x.setTransform(D,0,0,D,0,0);x.clearRect(0,0,W,H);var s=W/66,r=Math.max(1,s*.3);
+  for(var c=0;c<66;c++)for(var rr=0;rr<36;rr++){var f=(c+rr*.6)/(66+21.6),a=ease((p*1.35-f)/.35);if(a<=0)continue;var edge=a<1;x.globalAlpha=a;x.fillStyle=edge?C.magenta:C.ink;x.beginPath();x.arc((c+.5)*s,(rr+.5)*s,edge?r*1.5:r,0,7);x.fill()}
+  x.globalAlpha=1;if(p<1)requestAnimationFrame(draw);else done=true}
+function go(){if(!size())return;t0=performance.now();draw(t0);if(!still)count($('#dotsN'),2376,1800,IN)}
+seen(cv,go,.35);themeSubs.push(function(){if(done)draw(0)});
+if('ResizeObserver' in window)new ResizeObserver(function(){if(done&&size())draw(0)}).observe(cv);
+})();
+
+/* ---------- loan ---------- */
+(function(){
+var P=$('#lP'),R=$('#lR'),Y=$('#lY'),path=$('#emiPath'),cur=null,anim=0;
+function lakh(v){return '₹'+(v/1e5).toFixed(2)+' lakh'}
+function calc(){var p=+P.value*1e5,m=+R.value/1200,n=+Y.value*12,e=p*m*Math.pow(1+m,n)/(Math.pow(1+m,n)-1),tot=e*n-p,ys=[],bal=p;
+  for(var i=0;i<=40;i++){var mo=Math.round(i/40*(n-1)),b=p*(Math.pow(1+m,n)-Math.pow(1+m,mo))/(Math.pow(1+m,n)-1);ys.push(b*m/e)}
+  return {e:e,tot:tot,per:tot/p*100,ys:ys}}
+function paint(o){var d='M0 170';o.ys.forEach(function(y,i){d+=' L'+(i/40*600).toFixed(1)+' '+(170-y*170).toFixed(1)});path.setAttribute('d',d+' L600 170 Z');
+  $('#emiV').textContent='₹'+IN(o.e);$('#intV').textContent=lakh(o.tot);$('#perV').textContent='₹'+Math.round(o.per)}
+function upd(){$('#lPo').textContent='₹'+P.value+' lakh';$('#lRo').textContent=(+R.value)+'%';$('#lYo').textContent=Y.value;var to=calc();
+  if(still||!cur){cur=to;paint(to);return}var from=cur,t0=performance.now(),id=++anim;
+  (function f(t){if(id!==anim)return;var q=ease((t-t0)/350),mix={e:from.e+(to.e-from.e)*q,tot:from.tot+(to.tot-from.tot)*q,per:from.per+(to.per-from.per)*q,ys:to.ys.map(function(y,i){return from.ys[i]+(y-from.ys[i])*q})};cur=mix;paint(mix);if(q<1)requestAnimationFrame(f);else cur=to})(t0)}
+[P,R,Y].forEach(function(el){el.addEventListener('input',upd)});upd();
+})();
+
+/* ---------- cohort ---------- */
+(function(){
+var svg=$('#cohort'),h='',pts=[];
+for(var i=1;i<75;i++){var a=i*2.39996,r=11.6*Math.sqrt(i);pts.push([Math.cos(a)*r,Math.sin(a)*r])}
+pts.forEach(function(p,i){h+='<line x1="0" y1="0" x2="'+p[0].toFixed(1)+'" y2="'+p[1].toFixed(1)+'" style="--d:'+(i*.043).toFixed(2)+'s"/>'});
+pts.forEach(function(p){h+='<circle cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" r="3.1"/>'});
+svg.innerHTML=h+'<circle class="me" r="6.5"/>';
+})();
+
+/* ---------- greeting + copy ---------- */
+(function(){
+var g=$('#greet'),w=[['Hello','en'],['नमस्ते','hi'],['ਨਮਸਕਾਰ','pa'],['Bonjour','fr'],['Hallo','de'],['مرحبا','ar'],['آداب','ur'],['வணக்கம்','ta'],['ආයුබෝවන්','si']],i=0,on=false,timer;
+if(!still)live(g,function(){if(on)return;on=true;timer=setInterval(function(){g.classList.add('out');setTimeout(function(){i=(i+1)%w.length;g.textContent=w[i][0];g.lang=w[i][1];g.classList.remove('out')},360)},2100)},function(){on=false;clearInterval(timer)});
+var b=$('#copy');b.addEventListener('click',function(){var done=function(){b.textContent='Copied';setTimeout(function(){b.textContent='Copy email address'},1800)};
+  try{navigator.clipboard.writeText('kartikeya.k.solanki@gmail.com').then(done,function(){b.textContent='Select the address above to copy it'})}catch(e){b.textContent='Select the address above to copy it'}});
+})();
+})();
+</script>
+</body>
 </html>
