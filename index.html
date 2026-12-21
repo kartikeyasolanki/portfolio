@@ -3,12 +3,23 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Kartikeya Solanki portfolio</title>
+<title>Kartikeya Solanki: supply chain and data, IIM Mumbai</title>
 <meta name="claude:search" content="Personal portfolio website of Kartikeya Solanki, an undergraduate at IIM Mumbai who also studies data science at IIT Madras. It opens on an animated sea chart tracing a route through five cities, then presents projects, writing, leadership, honours and skills. Visitors can try three small interactive demos: an import concentration (HHI) gauge, a supply chain network with sites to close, and a loan EMI calculator.">
 <meta name="description" content="Kartikeya Solanki: undergraduate at IIM Mumbai and data science student at IIT Madras. Projects in supply chains, import dependence, loan analytics and simulation.">
 <meta property="og:title" content="Kartikeya Solanki">
 <meta property="og:description" content="I build models of how goods, money and risk move. IIM Mumbai and IIT Madras.">
-<meta property="og:type" content="website">
+<meta property="og:type" content="profile">
+<meta property="og:url" content="https://kartikeyasolanki.github.io/portfolio/">
+<meta property="og:site_name" content="Kartikeya Solanki">
+<meta property="og:image" content="https://kartikeyasolanki.github.io/portfolio/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Kartikeya Solanki, over a sea chart with a route from Dhaka to Colombo, Jeddah, Chandigarh and Mumbai.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#F3F7F6" media="(prefers-color-scheme:light)">
+<meta name="theme-color" content="#0D1F3A" media="(prefers-color-scheme:dark)">
+<link rel="canonical" href="https://kartikeyasolanki.github.io/portfolio/">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfilePage","dateModified":"2026-12-22T05:30:00+05:30","mainEntity":{"@type":"Person","name":"Kartikeya Solanki","url":"https://kartikeyasolanki.github.io/portfolio/","description":"Undergraduate at IIM Mumbai and data science student at IIT Madras, working on supply chains, import dependence, loan analytics and simulation.","affiliation":[{"@type":"CollegeOrUniversity","name":"Indian Institute of Management Mumbai"},{"@type":"CollegeOrUniversity","name":"Indian Institute of Technology Madras"}],"knowsAbout":["Supply chain simulation","Data analysis","Python","Excel","Power BI","AnyLogic"],"knowsLanguage":["en","hi","pa"],"sameAs":["https://www.linkedin.com/in/kartikeyasolanki","https://github.com/kartikeyasolanki"]}}</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2315223E'/%3E%3Cpath d='M7 22C12 8 20 24 25 10' fill='none' stroke='%23FF7DC6' stroke-width='2.5' stroke-linecap='round'/%3E%3Ccircle cx='25' cy='10' r='3' fill='%23FF7DC6'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -20,31 +31,35 @@
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--water:#0D1F3A;--shoal:#15335B;--land:#3A3A2C;--coast:#9A916A;--ink:#EAF0F6;--ink2:#A9B8CD;--line:#2A4670;--magenta:#FF7DC6;--magenta-soft:#4B2148;--ok:#57D3B8;--warn:#F0B64A;--bad:#FF8375}}
 :root[data-theme="dark"]{color-scheme:dark;--water:#0D1F3A;--shoal:#15335B;--land:#3A3A2C;--coast:#9A916A;--ink:#EAF0F6;--ink2:#A9B8CD;--line:#2A4670;--magenta:#FF7DC6;--magenta-soft:#4B2148;--ok:#57D3B8;--warn:#F0B64A;--bad:#FF8375}
 *,*::before,*::after{box-sizing:border-box}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
 body{margin:0;background:var(--water);color:var(--ink);font:400 17px/1.6 var(--body);-webkit-font-smoothing:antialiased;overflow-x:hidden}
 h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0}ul,ol{padding:0;list-style:none}
 a{color:inherit}
 h2{font:italic 500 clamp(2.3rem,5.4vw,3.9rem)/1.02 var(--display);letter-spacing:-.015em;text-wrap:balance}
+h3[id]{scroll-margin-top:110px}
 h3{font:italic 500 clamp(1.6rem,3vw,2.2rem)/1.1 var(--display);text-wrap:balance}
 .wrap{max-width:1120px;margin:0 auto;padding:0 var(--gut)}
 .sec{padding-block:clamp(64px,9vw,120px)}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .lede{max-width:62ch;color:var(--ink2);margin-top:18px}
 .small{font-size:.86rem;color:var(--ink2)}
 .big .num,.big.num{font-variant-numeric:lining-nums tabular-nums}
 :focus-visible{outline:2px solid var(--magenta);outline-offset:3px;border-radius:4px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+.still *,.still *::before,.still *::after{animation-play-state:paused!important}
+@media print{:root{--water:#fff;--shoal:#fff;--ink:#000;--ink2:#333}.top,.rail,.bar,.sea,.panel,.tape,.merge,#cohort,.tongues,.cta,.links,.skip{display:none!important}body{font-size:10.5pt}.hero{min-height:0;display:block}.sec{padding-block:14pt}.proj,.two,.lead,.write,.tools{display:block}.proj{padding-block:10pt}.proj,.roles li,.hon li,.more li{break-inside:avoid}h2{font-size:20pt}h3{font-size:14pt}.hero h1{font-size:34pt}}
 </style>
 </head>
 <body>
 
 <style>
 .bar{position:fixed;inset:0 0 auto 0;height:3px;background:var(--magenta);transform:scaleX(0);transform-origin:0 50%;z-index:20}
-.rail{position:fixed;left:18px;top:50%;height:min(64vh,520px);width:44px;transform:translateY(-50%);z-index:15;display:none;opacity:0;pointer-events:none;transition:opacity .4s}
+.rail{position:fixed;left:18px;top:53%;height:min(64vh,520px);width:44px;transform:translateY(-50%);z-index:15;display:none;opacity:0;pointer-events:none;transition:opacity .4s}
 .rail.show{opacity:1;pointer-events:auto}
 .rail svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .rail .track{fill:none;stroke:var(--line);stroke-width:1.5;stroke-dasharray:3 5}
 .rail .done{fill:none;stroke:var(--magenta);stroke-width:2;stroke-linecap:round}
-.rail a{position:absolute;left:0;width:44px;height:22px;margin-top:-11px;text-decoration:none;display:block}
+.rail a{position:absolute;left:0;width:44px;height:26px;margin-top:-13px;text-decoration:none;display:block}
 .rail a i{position:absolute;left:var(--x);top:50%;width:9px;height:9px;margin:-4.5px;border-radius:50%;background:var(--water);border:1.5px solid var(--ink2);transition:transform .25s,background .25s,border-color .25s}
 .rail a.on i{background:var(--magenta);border-color:var(--magenta);transform:scale(1.25)}
 .rail a span{position:absolute;left:38px;top:50%;transform:translate(-6px,-50%);white-space:nowrap;font-size:.8rem;background:var(--ink);color:var(--water);padding:3px 9px;border-radius:99px;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s}
@@ -52,8 +67,37 @@ h3{font:italic 500 clamp(1.6rem,3vw,2.2rem)/1.1 var(--display);text-wrap:balance
 .rail .boat{position:absolute;width:14px;height:14px;margin:-7px;border-radius:50% 50% 50% 0;background:var(--magenta);transform:rotate(-45deg);box-shadow:0 0 0 4px color-mix(in srgb,var(--magenta) 22%,transparent)}
 @media (min-width:1280px){.rail{display:block}.bar{display:none}}
 </style>
+<style>
+.skip{position:absolute;left:12px;top:-60px;z-index:40;background:var(--ink);color:var(--water);padding:10px 16px;border-radius:8px}
+.skip:focus{top:10px}
+.top{position:sticky;top:0;z-index:18;background:var(--water);border-bottom:1px solid var(--line)}
+.top .in{display:flex;align-items:center;gap:6px 24px;min-height:58px;padding:0 var(--gut)}
+.top .who{font:600 1.2rem/1 var(--display);text-decoration:none;margin-right:auto;padding:12px 0}
+.top nav{display:flex;gap:4px}
+.top nav a,.top nav button{font:500 .95rem var(--body);color:var(--ink);text-decoration:none;padding:10px 12px;border-radius:8px;background:none;border:0;cursor:pointer;text-align:left}
+.top nav a:hover,.top nav button:hover{background:var(--shoal)}
+.top nav a[aria-current]{text-decoration:underline;text-decoration-color:var(--magenta);text-decoration-thickness:2px;text-underline-offset:7px}
+.top .cv,.top .menu{font:600 .92rem var(--body);padding:9px 16px;border-radius:99px;border:1.5px solid var(--ink);text-decoration:none;white-space:nowrap}
+.top .cv{background:var(--ink);color:var(--water)}.top .cv:hover{background:var(--magenta);border-color:var(--magenta)}
+html:not(.js) #motion{display:none}
+.top .menu{display:none;background:none;color:var(--ink);cursor:pointer}
+@media (max-width:860px){.top .in{gap:8px}
+.js .top .menu{display:block}.js .top nav{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;gap:0;background:var(--water);border-bottom:1px solid var(--line);padding:6px calc(var(--gut) - 12px) 16px;box-shadow:0 18px 30px -18px rgba(21,34,62,.45)}
+.js .top nav.open{display:flex}.top nav a,.top nav button{font-size:1.08rem;padding:13px 12px}
+html:not(.js) .top .in,html:not(.js) .top nav{flex-wrap:wrap}html:not(.js) .top{position:static}html:not(.js) .top nav a{padding:8px 12px 8px 0}}
+@media (max-width:360px){.top .who{font-size:1.02rem}.top .cv,.top .menu{padding:9px 12px}}
+</style>
+<a class="skip" href="#main">Skip to the content</a>
+<div class="top" role="banner"><div class="in">
+  <a class="who" href="#start">Kartikeya Solanki</a>
+  <nav id="nav" aria-label="Main">
+    <a href="#work">Work</a><a href="#study">Study</a><a href="#writing">Writing</a><a href="#lead">Leadership</a><a href="#hello">Contact</a><button type="button" id="motion" aria-pressed="false">Pause motion</button>
+  </nav>
+  <a class="cv" href="https://kartikeyasolanki.github.io/portfolio/Kartikeya-Solanki-Resume.pdf">Resume<span class="vh"> (PDF, one page)</span></a>
+  <button class="menu" type="button" id="menu" aria-expanded="false" aria-controls="nav">Menu</button>
+</div></div>
 <div class="bar" id="bar" aria-hidden="true"></div>
-<nav class="rail" id="rail" aria-label="Sections"></nav>
+<nav class="rail" id="rail" aria-label="Progress through the page"></nav>
 
 <style>
 .hero{position:relative;min-height:clamp(640px,60vw,840px);display:flex;align-items:flex-end;overflow:hidden;border-bottom:1px solid var(--line)}
@@ -82,15 +126,18 @@ h3{font:italic 500 clamp(1.6rem,3vw,2.2rem)/1.1 var(--display);text-wrap:balance
 .legs strong{display:block;font:600 1.3rem/1.3 var(--display)}
 .legs span.small{display:block;margin-top:4px}
 @media (max-width:900px){.legs{grid-template-columns:1fr 1fr}.legs li{border-left:0;border-top:1px solid var(--line);padding:14px var(--gut)}.legs li:nth-child(-n+2){border-top:0}}
+@media (max-width:560px){.legs{grid-template-columns:1fr}.legs li,.legs li:nth-child(2){display:grid;grid-template-columns:22px 6.6em minmax(0,1fr);gap:0 14px;align-items:center;padding:10px var(--gut);border-top:1px solid var(--line)}.legs li:first-child{border-top:0}.legs .n{margin:0}.legs strong{font-size:1.12rem}.legs .num{display:none!important}.legs span.small{margin:0}}
+@media (min-width:561px) and (max-width:900px){.legs li:last-child{grid-column:1/-1}}
 </style>
-<header class="hero" id="start">
+<main id="main">
+<div class="hero" id="start">
   <div class="sea"><canvas id="chart" role="img" aria-label="A sea chart of South Asia and the Arabian Sea. A route runs from Dhaka to Colombo, Jeddah, Chandigarh and Mumbai."></canvas></div>
   <div class="copy">
     <h1><span><b>Kartikeya</b></span><span><b>Solanki</b></span></h1>
     <p>I build models of how goods, money and risk move. I am in the first undergraduate cohort at IIM Mumbai and study data science at IIT Madras alongside it.</p>
     <div class="cta"><a class="btn" href="#work">See the work</a><a class="btn quiet" href="#hello">Get in touch</a></div>
   </div>
-</header>
+</div>
 <ol class="legs" id="legs" aria-label="Five cities I have lived in, in order">
   <li data-c="0"><span class="n">1</span><strong>Dhaka</strong><span class="small num">23.81°N 90.41°E</span><span class="small">Bangladesh</span></li>
   <li data-c="1"><span class="n">2</span><strong>Colombo</strong><span class="small num">6.93°N 79.86°E</span><span class="small">Colombo International School</span></li>
@@ -98,6 +145,233 @@ h3{font:italic 500 clamp(1.6rem,3vw,2.2rem)/1.1 var(--display);text-wrap:balance
   <li data-c="3"><span class="n">4</span><strong>Chandigarh</strong><span class="small num">30.73°N 76.78°E</span><span class="small">Classes X and XII, both with distinction</span></li>
   <li data-c="4"><span class="n">5</span><strong>Mumbai</strong><span class="small num">19.08°N 72.88°E</span><span class="small">IIM Mumbai, 2026 to 2030</span></li>
 </ol>
+
+<style>
+.brief{padding-block:clamp(44px,6vw,76px) 0}
+.brief h2{font-size:clamp(1.7rem,3.4vw,2.4rem)}
+.brief dl{margin-top:22px;border-top:2px solid var(--ink)}
+.brief dl>div{display:grid;grid-template-columns:170px minmax(0,1fr);gap:4px 28px;padding:16px 0;border-bottom:1px solid var(--line)}
+.brief dt{font-weight:600}
+.brief dd{color:var(--ink2);max-width:70ch}
+.brief dd a{color:var(--ink);font-weight:600;text-decoration-color:var(--magenta);text-underline-offset:4px}
+.brief dd li+li{margin-top:6px}
+@media (max-width:640px){.brief dl>div{grid-template-columns:1fr}}
+</style>
+<section class="brief" id="brief" aria-labelledby="briefh"><div class="wrap">
+  <h2 id="briefh">If you have one minute</h2>
+  <dl>
+    <div><dt>Looking for</dt><dd>Internships, live projects and research assistance in supply chain and operations. I am also open to consulting, data and digital transformation.</dd></div>
+    <div><dt>Best evidence</dt><dd><ul>
+      <li><a href="#aayaatra">Aayaatra</a>, my own early-warning system for India's import dependence, running on real trade data.</li>
+      <li><a href="#chip">A chipmaker's supply chain</a>, simulated in anyLogistix and AnyLogic, which led to a place on the institute's live project.</li>
+      <li><a href="#loans">A 2,376-loan risk dashboard</a> in Power BI, built alone for a group of six.</li></ul></dd></div>
+    <div><dt>Works in</dt><dd>Python, R, Excel, Power BI, AnyLogic and anyLogistix.</dd></div>
+    <div><dt>Trusted with</dt><dd><a href="#lead">Representing 75 classmates</a>, by election, and coordinating the Public Administration and Diplomacy Club, by faculty appointment.</dd></div>
+  </dl>
+</div></section>
+
+
+<style>
+.work{background:linear-gradient(var(--water),color-mix(in srgb,var(--shoal) 45%,var(--water)) 12% 88%,var(--water))}
+.proj{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(22px,4vw,60px);align-items:start;padding-block:clamp(40px,6vw,72px);border-top:1px solid var(--line)}
+.proj:first-of-type{margin-top:44px}
+.proj .meta{color:var(--magenta);font-weight:600;font-size:.9rem;margin-bottom:8px;text-wrap:balance}
+.proj p{margin-top:14px;color:var(--ink2);max-width:56ch}
+.proj ul.pts{margin-top:14px;display:grid;gap:8px;color:var(--ink2);max-width:56ch}
+.proj ul.pts li{padding-left:20px;position:relative}
+.proj ul.pts li::before{content:"";position:absolute;left:2px;top:.72em;width:9px;height:1.5px;background:var(--magenta)}
+.panel{background:var(--shoal);border-radius:22px;padding:clamp(18px,3vw,30px);position:relative}
+.panel h4,.panel .h4{margin:0 0 4px;font:600 1rem var(--body)}
+.panel .note{font-size:.82rem;color:var(--ink2);margin-top:14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chip{font:600 .86rem var(--body);padding:8px 14px;border-radius:99px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer;transition:background .2s,color .2s,transform .15s}
+.chip:hover{transform:translateY(-1px)}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--water)}
+label.ctl{display:grid;grid-template-columns:1fr auto;gap:2px 12px;font-size:.9rem;margin-top:14px}
+label.ctl output{font-weight:700}
+input[type=range]{grid-column:1/-1;width:100%;accent-color:var(--magenta);height:28px;margin:0}
+@media (max-width:860px){.proj{grid-template-columns:1fr}}
+
+.bars{display:flex;align-items:flex-end;gap:6px;height:150px;margin-top:16px;border-bottom:1.5px solid var(--ink)}
+.bars i{flex:1;background:var(--ink2);border-radius:5px 5px 0 0;height:0;transition:height .6s cubic-bezier(.2,.9,.2,1),flex-grow .4s,background .3s,margin .4s;min-width:0}
+.bars i:first-child{background:var(--magenta)}
+.bars i.off{flex-grow:0;margin-left:-6px}
+.blabs{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-top:8px;font-size:.76rem;line-height:1.3;color:var(--ink2)}.blabs span{overflow-wrap:anywhere}.blabs b{display:block;color:var(--ink);font-size:.9rem}.blabs[hidden]{display:none}
+.bars.real i:nth-child(6){background:repeating-linear-gradient(135deg,var(--ink2) 0 3px,transparent 3px 7px);border:1.5px solid var(--ink2);border-bottom:0}
+.gauge{position:relative;height:16px;margin-top:38px}
+.gauge i{position:absolute;inset:0;border-radius:99px;background:linear-gradient(90deg,var(--ok) 0 15%,var(--warn) 15% 25%,var(--bad) 25% 100%)}
+.gauge b{position:absolute;top:-30px;left:0;transform:translateX(-50%);transition:left .7s cubic-bezier(.3,1.4,.4,1);font:700 .9rem var(--body);white-space:nowrap}
+.gauge b::after{content:"";position:absolute;left:50%;top:22px;width:3px;height:30px;margin-left:-1.5px;background:var(--ink);border-radius:2px}
+.gticks{display:flex;justify-content:space-between;font-size:.76rem;color:var(--ink2);margin-top:8px;position:relative;height:1.2em}
+.gticks span{position:absolute;transform:translateX(-50%)}
+.gauge b::after{z-index:1}
+@media (max-width:560px){.gticks .t15{display:none}}
+.verdict{margin-top:16px;font:italic 500 1.5rem/1.3 var(--display)}
+</style>
+<section class="sec work" id="work"><div class="wrap">
+  <h2>Things I have built</h2>
+  <p class="lede">All of this is from my first semester. Three of the projects have something you can try, and the fourth shows what the data said.</p>
+
+  <article class="proj">
+    <div>
+      <p class="meta">Personal project in Python and JavaScript, September 2026 to now</p>
+      <h3 id="aayaatra">Aayaatra, an early-warning system for India's import dependence</h3>
+      <p>Aayaatra tracks how far India relies on a few supplier countries for energy, fertiliser, edible oil, electronics, critical minerals and pharmaceutical inputs. The name joins <em>aayaat</em>, import, and <em>yatra</em>, journey.</p>
+      <ul class="pts">
+        <li>Scores each sector with the Herfindahl-Hirschman Index and bands it: below 1,500 unconcentrated, 1,500 to 2,500 moderate, above 2,500 severe.</li>
+        <li>Flags any month that moves 60% or more against the average of the three months before it.</li>
+        <li>Models a disruption: for a chosen supplier, cut and duration, it works out the volume at risk, what other suppliers could replace, and the gap left over.</li>
+        <li>Labels each figure real, estimated or synthetic, with its source and date.</li>
+        <li>Tested against seven supply shocks from 2020 to 2026, its alert rule caught three (95% range 16% to 75%, a small sample).</li>
+      </ul>
+      <p>It runs on real public data: monthly UN Comtrade imports by supplier from January 2019, IMF PortWatch port and chokepoint traffic, and World Bank commodity prices. It began as my Python capstone at IIM Mumbai. As of December 2026, nine of twelve planned phases are built, on a private site.</p>
+    </div>
+    <div class="panel" id="hhi">
+      <h4>How concentrated is India's crude oil supply?</h4>
+      <p class="small">Square each supplier's share and add the squares. Start with the real figures, then try your own.</p>
+      <div class="chips" role="group" aria-label="Examples">
+        <button class="chip" data-real="1" aria-pressed="true">India's crude oil, real data</button>
+        <button class="chip" data-n="5" data-s="20" aria-pressed="false">Five equal suppliers</button>
+        <button class="chip" data-n="5" data-s="60" aria-pressed="false">One dominant supplier</button>
+        <button class="chip" data-n="8" data-s="12.5" aria-pressed="false">Eight equal suppliers</button>
+      </div>
+      <div class="bars" id="hhiBars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="blabs" id="hhiL"><span>Russia <b>36%</b></span><span>Saudi Arabia <b>12%</b></span><span>UAE <b>12%</b></span><span>Iraq <b>11%</b></span><span>USA <b>4%</b></span><span>All others <b>24%</b></span></div>
+      <div id="hhiC" hidden>
+      <label class="ctl" for="hhiS">Largest supplier's share <output id="hhiSo">60%</output><input type="range" id="hhiS" min="20" max="95" step="0.5" value="60"></label>
+      <label class="ctl" for="hhiN">Number of suppliers <output id="hhiNo">5</output><input type="range" id="hhiN" min="2" max="10" step="1" value="5"></label>
+      </div>
+      <div class="gauge" aria-hidden="true"><i></i><b id="hhiPin" class="num">1,820</b></div>
+      <div class="gticks" aria-hidden="true"><span style="left:0;transform:none">0</span><span class="t15" style="left:15%">1,500</span><span style="left:25%">2,500</span><span style="left:100%;transform:translateX(-100%)">10,000</span></div>
+      <p class="verdict" id="hhiV" aria-live="polite">HHI 1,820: moderately concentrated</p>
+      <p class="note" id="hhiT">Real data, by weight and country of origin, customs basis: UN Comtrade, India's imports of HS 2709, September 2025 to August 2026. “All others” is many smaller suppliers, each squared separately. A score of 1,820 is what about 5.5 equal suppliers would give. The colour bands follow the 2010 US merger guidelines; the 2023 version draws its line at 1,800.</p>
+    </div>
+  </article>
+
+<style>
+#net{width:100%;height:320px;display:block;border-radius:14px;cursor:pointer;touch-action:manipulation}
+.cols{display:grid;grid-template-columns:repeat(4,1fr);font-size:.78rem;color:var(--ink2);margin-top:10px;text-align:center}
+.cols span:first-child{text-align:left}.cols span:last-child{text-align:right}
+</style>
+  <article class="proj">
+    <div>
+      <p class="meta">anyLogistix and AnyLogic at IIM Mumbai, November 2026 to now</p>
+      <h3 id="chip">Simulating a chipmaker's supply chain</h3>
+      <p>A faculty member asked me to rebuild a global semiconductor company's high-volume manufacturing chain in anyLogistix from a flow map, on dummy data.</p>
+      <ul class="pts">
+        <li>The first model had 3 supplier groups, 3 factories running 5 lines, 2 distribution centres, 8 regional markets and 10 products over a 25-week horizon.</li>
+        <li>I ran a baseline and a variation experiment on a reorder point, tracking service, lead time, cost, inventory and line utilisation.</li>
+        <li>That work led to my selection onto the institute's live project with the company, alongside an MBA student and three faculty members.</li>
+        <li>I then rebuilt the chain in AnyLogic to test what happens when a supplier closes, a lead time stretches or an air route is blocked.</li>
+      </ul>
+    </div>
+    <div class="panel">
+      <h4>Close a site and watch the flow</h4>
+      <p class="small">Click a supplier, factory or distribution centre, or use the buttons.</p>
+      <canvas id="net" role="img" aria-label="An animated network of three suppliers, three factories, two distribution centres and eight markets."></canvas>
+      <div class="cols" aria-hidden="true"><span>Suppliers</span><span>Factories</span><span>Distribution</span><span>Markets</span></div>
+      <div class="chips" role="group" aria-label="Close a site">
+        <button class="chip" data-node="s0" aria-pressed="false">Close a supplier</button>
+        <button class="chip" data-node="f1" aria-pressed="false">Close a factory</button>
+        <button class="chip" data-node="d0" aria-pressed="false">Close a distribution centre</button>
+        <button class="chip" id="netReset">Reopen all</button>
+      </div>
+      <p class="verdict" id="netV" aria-live="polite">8 of 8 markets supplied</p>
+      <p class="note">A sketch of the idea only. It is not the project model and uses no company data.</p>
+    </div>
+  </article>
+
+<style>
+.mg{color:var(--magenta)}
+.bandh{margin-top:26px!important}
+.bands{display:grid;gap:9px;margin-top:10px}
+.bands li{display:grid;grid-template-columns:7.2em minmax(0,1fr) 3.4em;gap:12px;align-items:center;font-size:.9rem}
+.bands i{height:16px;border-radius:0 4px 4px 0;background:var(--ink2);width:calc(var(--w)/.45);transform-origin:0 50%}
+.bands li:first-child i{background:var(--magenta)}
+.bands b{text-align:right}
+.js .bands i{transform:scaleX(0);transition:transform 1s cubic-bezier(.2,.8,.2,1)}
+.js .bands.seen i{transform:none}
+#dots{width:100%;display:block;aspect-ratio:66/36}
+.big{font:500 clamp(3.4rem,8vw,5.6rem)/1 var(--display);font-variant-numeric:lining-nums tabular-nums;letter-spacing:-.02em}
+</style>
+  <article class="proj">
+    <div>
+      <p class="meta">Power BI, November 2026</p>
+      <h3 id="loans">Which loans go bad? A risk dashboard for an NBFC</h3>
+      <p>For a six-member group project on Bharat Finserv, a non-banking lender, I built the whole multi-page Power BI dashboard and the findings report myself, from a cleaned and verified file of loan records.</p>
+      <ul class="pts">
+        <li>Risk does not rise in a straight line. Loans to borrowers scoring under 650 were charged off nearly six times as often as those at 750 and above.</li>
+        <li>That lowest band is 9.5% of the loans and 97 of the 330 charge-offs.</li>
+        <li>It pays 12.48% interest on average, against 10.56% for the top band: under two points more for that much extra risk.</li>
+      </ul>
+      <p>This is one course dataset, so it says nothing about lenders in general. I wrote the findings up as a long-form article.</p>
+    </div>
+    <div class="panel">
+      <p class="big"><span id="dotsN" class="num">2,376</span></p>
+      <h4>loans, one dot each. The 330 <span class="mg">highlighted</span> were charged off.</h4>
+      <canvas id="dots" role="img" aria-label="2,376 dots, one for each loan, with 330 highlighted as charged off."></canvas>
+      <h4 class="bandh">Share of loans charged off, by CIBIL score</h4>
+      <ul class="bands">
+        <li style="--w:42.9%"><span>Below 650</span><i></i><b class="num">42.9%</b></li>
+        <li style="--w:18.6%"><span>650 to 699</span><i></i><b class="num">18.6%</b></li>
+        <li style="--w:8.8%"><span>700 to 749</span><i></i><b class="num">8.8%</b></li>
+        <li style="--w:7.5%"><span>750 and above</span><i></i><b class="num">7.5%</b></li>
+      </ul>
+      <p class="note">Course case dataset. The highlighted dots are placed at random; only their number means something.</p>
+    </div>
+  </article>
+
+<style>
+.loan-out{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:6px}
+.loan-out .small{line-height:1.35;display:block}.loan-out div{display:flex;flex-direction:column;justify-content:space-between;gap:4px;background:var(--water);border-radius:12px;padding:10px 12px}
+.loan-out b{display:block;font:500 clamp(1.15rem,1.9vw,1.42rem)/1.15 var(--display);white-space:nowrap;font-variant-numeric:lining-nums tabular-nums}
+#emiChart{width:100%;height:auto;display:block;margin-top:14px;border-radius:10px;overflow:hidden}
+#emiChart .pi{fill:var(--magenta)}#emiChart .pp{fill:var(--ink)}
+.key{display:flex;gap:16px;font-size:.8rem;color:var(--ink2);margin-top:8px}
+.key i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+@media (max-width:420px){.loan-out{grid-template-columns:1fr 1fr}.loan-out div:last-child{grid-column:1/-1}}
+</style>
+  <article class="proj">
+    <div>
+      <p class="meta">Excel, November 2026</p>
+      <h3 id="loan-model">An education-loan model</h3>
+      <p>A five-sheet Excel model for any loan: the full amortization schedule, each instalment split into interest and principal, a rate by tenure sensitivity table, and a what-if for prepayments.</p>
+      <p>The sketch here runs the same core calculation. It opens on the loan from my post about the true cost of education-loan interest.</p>
+    </div>
+    <div class="panel" id="loan">
+      <div class="loan-out">
+        <div><span class="small">Monthly instalment</span><b id="emiV">₹26,430</b></div>
+        <div><span class="small">Total interest</span><b id="intV">₹11.72 lakh</b></div>
+        <div><span class="small">Interest per ₹100 borrowed</span><b id="perV">₹59</b></div>
+      </div>
+      <svg id="emiChart" viewBox="0 0 600 170" preserveAspectRatio="none" role="img" aria-label="Each instalment over the life of the loan, split into interest and principal."><rect class="pp" width="600" height="170"/><path class="pi" id="emiPath" d=""/></svg>
+      <div class="key" aria-hidden="true"><span><i style="background:var(--magenta)"></i>Interest in each instalment</span><span><i style="background:var(--ink)"></i>Principal</span></div>
+      <label class="ctl" for="lP">Loan amount <output id="lPo">₹20 lakh</output><input type="range" id="lP" min="2" max="50" step="1" value="20"></label>
+      <label class="ctl" for="lR">Interest rate a year <output id="lRo">10%</output><input type="range" id="lR" min="6" max="16" step="0.25" value="10"></label>
+      <label class="ctl" for="lY">Years to repay <output id="lYo">10</output><input type="range" id="lY" min="2" max="20" step="1" value="10"></label>
+    </div>
+  </article>
+
+<style>
+.more{margin-top:8px;border-top:1px solid var(--line)}
+.more li{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr) auto;gap:8px clamp(16px,3vw,40px);padding:22px 0;border-bottom:1px solid var(--line);position:relative;align-items:baseline}
+.more li::after{content:"";position:absolute;left:0;bottom:-1px;height:2px;width:100%;background:var(--magenta);transform:scaleX(0);transform-origin:0 50%;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.more li:hover::after{transform:scaleX(1)}
+.more strong{font:600 1.3rem/1.3 var(--display)}
+.more p{color:var(--ink2)}
+.more .when{white-space:nowrap}
+.sub{margin-top:clamp(44px,6vw,72px)}
+.bench{margin-top:28px;max-width:70ch;color:var(--ink2)}.bench strong{color:var(--ink)}
+@media (max-width:760px){.more li{grid-template-columns:1fr}}
+</style>
+  <h3 class="sub">Reports and systems</h3>
+  <ul class="more" style="margin-top:20px">
+    <li><strong>ISO 50001 in the Indian cement industry</strong><p>A research report on energy management, with case studies of Dalmia Cement, Shree Cement and UltraTech, 13 tables and my own diagrams. It earned me a place in IIM Mumbai's Bureau of Indian Standards Student Chapter after an interview.</p><span class="small when num">Nov 2026</span></li>
+    <li><strong>AI-resistant assessment design</strong><p>Independent work for an Operations Management faculty member: assignments and exams where students use AI for insight, not copied answers, backed by four simulations and a working Python prototype.</p><span class="small when num">Nov to Dec 2026</span></li>
+    <li><strong>An AI-agent study system</strong><p>Scheduled AI agents connected to Google Sheets, Calendar, Gmail and Drive that run my study across two degrees: lecture recordings become notes and spaced-repetition quizzes, with deadlines tracked and a daily news briefing.</p><span class="small when num">Oct 2026 to now</span></li>
+  </ul>
+  <p class="bench"><strong>Next on the bench:</strong> an India trade-partner dashboard in Power BI, built only from Ministry of Commerce, RBI and MoSPI data; an OEE and line-efficiency calculator in Excel; and a hardware diagnostics tool in Python.</p>
+</div></section>
 
 <style>
 .two{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,4vw,56px);margin-top:44px}
@@ -136,183 +410,6 @@ h3{font:italic 500 clamp(1.6rem,3vw,2.2rem)/1.1 var(--display);text-wrap:balance
 </div></section>
 
 <style>
-.work{background:linear-gradient(var(--water),color-mix(in srgb,var(--shoal) 45%,var(--water)) 12% 88%,var(--water))}
-.proj{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(22px,4vw,60px);align-items:start;padding-block:clamp(40px,6vw,72px);border-top:1px solid var(--line)}
-.proj:first-of-type{margin-top:44px}
-.proj .meta{color:var(--magenta);font-weight:600;font-size:.9rem;margin-bottom:8px}
-.proj p{margin-top:14px;color:var(--ink2);max-width:56ch}
-.proj ul.pts{margin-top:14px;display:grid;gap:8px;color:var(--ink2);max-width:56ch}
-.proj ul.pts li{padding-left:20px;position:relative}
-.proj ul.pts li::before{content:"";position:absolute;left:2px;top:.72em;width:9px;height:1.5px;background:var(--magenta)}
-.panel{background:var(--shoal);border-radius:22px;padding:clamp(18px,3vw,30px);position:relative}
-.panel h4,.panel .h4{margin:0 0 4px;font:600 1rem var(--body)}
-.panel .note{font-size:.82rem;color:var(--ink2);margin-top:14px}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
-.chip{font:600 .86rem var(--body);padding:8px 14px;border-radius:99px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer;transition:background .2s,color .2s,transform .15s}
-.chip:hover{transform:translateY(-1px)}
-.chip[aria-pressed="true"]{background:var(--ink);color:var(--water)}
-label.ctl{display:grid;grid-template-columns:1fr auto;gap:2px 12px;font-size:.9rem;margin-top:14px}
-label.ctl output{font-weight:700}
-input[type=range]{grid-column:1/-1;width:100%;accent-color:var(--magenta);height:28px;margin:0}
-@media (max-width:860px){.proj{grid-template-columns:1fr}}
-
-.bars{display:flex;align-items:flex-end;gap:6px;height:130px;margin-top:16px;border-bottom:1.5px solid var(--ink)}
-.bars i{flex:1;background:var(--ink2);border-radius:5px 5px 0 0;height:0;transition:height .6s cubic-bezier(.2,.9,.2,1),flex-grow .4s,background .3s,margin .4s;min-width:0}
-.bars i:first-child{background:var(--magenta)}
-.bars i.off{flex-grow:0;margin-left:-6px}
-.gauge{position:relative;height:16px;margin-top:38px}
-.gauge i{position:absolute;inset:0;border-radius:99px;background:linear-gradient(90deg,var(--ok) 0 15%,var(--warn) 15% 25%,var(--bad) 25% 100%)}
-.gauge b{position:absolute;top:-30px;left:0;transform:translateX(-50%);transition:left .7s cubic-bezier(.3,1.4,.4,1);font:700 .9rem var(--body);white-space:nowrap}
-.gauge b::after{content:"";position:absolute;left:50%;top:22px;width:3px;height:30px;margin-left:-1.5px;background:var(--ink);border-radius:2px}
-.gticks{display:flex;justify-content:space-between;font-size:.76rem;color:var(--ink2);margin-top:8px;position:relative;height:1.2em}
-.gticks span{position:absolute;transform:translateX(-50%)}
-.gauge b::after{z-index:1}
-@media (max-width:560px){.gticks .t15{display:none}}
-.verdict{margin-top:16px;font:italic 500 1.5rem/1.3 var(--display)}
-</style>
-<section class="sec work" id="work"><div class="wrap">
-  <h2>Things I have built</h2>
-  <p class="lede">All of this is from my first semester. Three of the projects have a small working sketch you can try.</p>
-
-  <article class="proj">
-    <div>
-      <p class="meta">Personal project in Python and JavaScript, September 2026 to now</p>
-      <h3>Aayaatra, an early-warning system for India's import dependence</h3>
-      <p>Aayaatra tracks how far India relies on a few supplier countries for energy, fertiliser, edible oil, electronics, critical minerals and pharmaceutical inputs. The name joins <em>aayaat</em>, import, and <em>yatra</em>, journey.</p>
-      <ul class="pts">
-        <li>Scores each sector with the Herfindahl-Hirschman Index and bands it: below 1,500 unconcentrated, 1,500 to 2,500 moderate, above 2,500 severe.</li>
-        <li>Flags any month that moves 60% or more against the average of the three months before it.</li>
-        <li>Models a disruption: for a chosen supplier, cut and duration, it works out the volume at risk, what other suppliers could replace, and the gap left over.</li>
-        <li>Labels each figure real, estimated or synthetic, with its source and date.</li>
-      </ul>
-      <p>It runs on real public data: monthly UN Comtrade imports by supplier from January 2019, IMF PortWatch port and chokepoint traffic, and World Bank commodity prices. It began as my Python capstone at IIM Mumbai. As of December 2026, nine of twelve planned phases are built, on a private site.</p>
-    </div>
-    <div class="panel" id="hhi">
-      <h4>Try the formula behind it</h4>
-      <p class="small">Square each supplier's share and add the squares.</p>
-      <div class="chips" role="group" aria-label="Examples">
-        <button class="chip" data-n="5" data-s="20" aria-pressed="true">Five equal suppliers</button>
-        <button class="chip" data-n="5" data-s="60" aria-pressed="false">One dominant supplier</button>
-        <button class="chip" data-n="8" data-s="12.5" aria-pressed="false">Eight equal suppliers</button>
-      </div>
-      <div class="bars" id="hhiBars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-      <label class="ctl" for="hhiS">Largest supplier's share <output id="hhiSo">20%</output><input type="range" id="hhiS" min="20" max="95" step="0.5" value="20"></label>
-      <label class="ctl" for="hhiN">Number of suppliers <output id="hhiNo">5</output><input type="range" id="hhiN" min="2" max="10" step="1" value="5"></label>
-      <div class="gauge" aria-hidden="true"><i></i><b id="hhiPin" class="num">2,000</b></div>
-      <div class="gticks" aria-hidden="true"><span style="left:0;transform:none">0</span><span class="t15" style="left:15%">1,500</span><span style="left:25%">2,500</span><span style="left:100%;transform:translateX(-100%)">10,000</span></div>
-      <p class="verdict" id="hhiV" aria-live="polite">HHI 2,000: moderately concentrated</p>
-      <p class="note">Illustrative shares, not trade data. The other suppliers split the remainder equally.</p>
-    </div>
-  </article>
-
-<style>
-#net{width:100%;height:320px;display:block;border-radius:14px;cursor:pointer;touch-action:manipulation}
-.cols{display:grid;grid-template-columns:repeat(4,1fr);font-size:.78rem;color:var(--ink2);margin-top:10px;text-align:center}
-.cols span:first-child{text-align:left}.cols span:last-child{text-align:right}
-</style>
-  <article class="proj">
-    <div>
-      <p class="meta">anyLogistix and AnyLogic at IIM Mumbai, November 2026 to now</p>
-      <h3>Simulating a chipmaker's supply chain</h3>
-      <p>A faculty member asked me to rebuild a global semiconductor company's high-volume manufacturing chain in anyLogistix from a flow map, on dummy data.</p>
-      <ul class="pts">
-        <li>The first model had 3 supplier groups, 3 factories running 5 lines, 2 distribution centres, 8 regional markets and 10 products over a 25-week horizon.</li>
-        <li>I ran a baseline and a variation experiment on a reorder point, tracking service, lead time, cost, inventory and line utilisation.</li>
-        <li>That work led to my selection onto the institute's live project with the company, alongside an MBA student and three faculty members.</li>
-        <li>I then rebuilt the chain in AnyLogic to test what happens when a supplier closes, a lead time stretches or an air route is blocked.</li>
-      </ul>
-    </div>
-    <div class="panel">
-      <h4>Close a site and watch the flow</h4>
-      <p class="small">Click a supplier, factory or distribution centre, or use the buttons.</p>
-      <canvas id="net" role="img" aria-label="An animated network of three suppliers, three factories, two distribution centres and eight markets."></canvas>
-      <div class="cols" aria-hidden="true"><span>Suppliers</span><span>Factories</span><span>Distribution</span><span>Markets</span></div>
-      <div class="chips" role="group" aria-label="Close a site">
-        <button class="chip" data-node="s0" aria-pressed="false">Close a supplier</button>
-        <button class="chip" data-node="f1" aria-pressed="false">Close a factory</button>
-        <button class="chip" data-node="d0" aria-pressed="false">Close a distribution centre</button>
-        <button class="chip" id="netReset">Reopen all</button>
-      </div>
-      <p class="verdict" id="netV" aria-live="polite">8 of 8 markets supplied</p>
-      <p class="note">A sketch of the idea only. It is not the project model and uses no company data.</p>
-    </div>
-  </article>
-
-<style>
-#dots{width:100%;display:block;aspect-ratio:66/36}
-.big{font:500 clamp(3.4rem,8vw,5.6rem)/1 var(--display);font-variant-numeric:lining-nums tabular-nums;letter-spacing:-.02em}
-</style>
-  <article class="proj">
-    <div>
-      <p class="meta">Power BI, November 2026</p>
-      <h3>A loan-book dashboard for an NBFC case</h3>
-      <p>For a six-member group project on Bharat Finserv, a non-banking lender, I built the whole multi-page Power BI dashboard and the findings report myself, working from a cleaned and verified file of loan records.</p>
-      <p>I have turned the credit-risk findings into a long-form article, scheduled for 18 December 2026.</p>
-    </div>
-    <div class="panel">
-      <p class="big"><span id="dotsN" class="num">2,376</span></p>
-      <h4>loan records, one dot each</h4>
-      <canvas id="dots" aria-hidden="true"></canvas>
-    </div>
-  </article>
-
-<style>
-.loan-out{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:6px}
-.loan-out div{background:var(--water);border-radius:12px;padding:10px 12px}
-.loan-out b{display:block;font:500 clamp(1.25rem,2.6vw,1.7rem)/1.1 var(--display);font-variant-numeric:lining-nums tabular-nums}
-#emiChart{width:100%;height:auto;display:block;margin-top:14px;border-radius:10px;overflow:hidden}
-#emiChart .pi{fill:var(--magenta)}#emiChart .pp{fill:var(--ink)}
-.key{display:flex;gap:16px;font-size:.8rem;color:var(--ink2);margin-top:8px}
-.key i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
-@media (max-width:420px){.loan-out{grid-template-columns:1fr 1fr}}
-</style>
-  <article class="proj">
-    <div>
-      <p class="meta">Excel, November 2026</p>
-      <h3>An education-loan model</h3>
-      <p>A five-sheet Excel model for any loan: the full amortization schedule, each instalment split into interest and principal, a rate by tenure sensitivity table, and a what-if for prepayments.</p>
-      <p>The sketch here runs the same core calculation. It opens on the loan from my post about the true cost of education-loan interest.</p>
-    </div>
-    <div class="panel" id="loan">
-      <div class="loan-out">
-        <div><span class="small">Monthly instalment</span><b id="emiV">₹26,430</b></div>
-        <div><span class="small">Total interest</span><b id="intV">₹11.72 lakh</b></div>
-        <div><span class="small">Interest per ₹100 borrowed</span><b id="perV">₹59</b></div>
-      </div>
-      <svg id="emiChart" viewBox="0 0 600 170" preserveAspectRatio="none" role="img" aria-label="Each instalment over the life of the loan, split into interest and principal."><rect class="pp" width="600" height="170"/><path class="pi" id="emiPath" d=""/></svg>
-      <div class="key" aria-hidden="true"><span><i style="background:var(--magenta)"></i>Interest in each instalment</span><span><i style="background:var(--ink)"></i>Principal</span></div>
-      <label class="ctl" for="lP">Loan amount <output id="lPo">₹20 lakh</output><input type="range" id="lP" min="2" max="50" step="1" value="20"></label>
-      <label class="ctl" for="lR">Interest rate a year <output id="lRo">10%</output><input type="range" id="lR" min="6" max="16" step="0.25" value="10"></label>
-      <label class="ctl" for="lY">Years to repay <output id="lYo">10</output><input type="range" id="lY" min="2" max="20" step="1" value="10"></label>
-    </div>
-  </article>
-
-<style>
-.more{margin-top:8px;border-top:1px solid var(--line)}
-.more li{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr) auto;gap:8px clamp(16px,3vw,40px);padding:22px 0;border-bottom:1px solid var(--line);position:relative;align-items:baseline}
-.more li::after{content:"";position:absolute;left:0;bottom:-1px;height:2px;width:100%;background:var(--magenta);transform:scaleX(0);transform-origin:0 50%;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
-.more li:hover::after{transform:scaleX(1)}
-.more strong{font:600 1.3rem/1.3 var(--display)}
-.more p{color:var(--ink2)}
-.more .when{white-space:nowrap}
-.sub{margin-top:clamp(44px,6vw,72px)}
-@media (max-width:760px){.more li{grid-template-columns:1fr}}
-</style>
-  <h3 class="sub">Reports and systems</h3>
-  <ul class="more" style="margin-top:20px">
-    <li><strong>ISO 50001 in the Indian cement industry</strong><p>A research report on energy management, with case studies of Dalmia Cement, Shree Cement and UltraTech, 13 tables and my own diagrams. It earned me a place in IIM Mumbai's Bureau of Indian Standards Student Chapter after an interview.</p><span class="small when num">Nov 2026</span></li>
-    <li><strong>AI-resistant assessment design</strong><p>Independent work for an Operations Management faculty member: assignments and exams where students use AI for insight, not copied answers, backed by four simulations and a working Python prototype.</p><span class="small when num">Nov to Dec 2026</span></li>
-    <li><strong>An AI-agent study system</strong><p>Scheduled AI agents connected to Google Sheets, Calendar, Gmail and Drive that run my study across two degrees: lecture recordings become notes and spaced-repetition quizzes, with deadlines tracked and a daily news briefing.</p><span class="small when num">Oct 2026 to now</span></li>
-  </ul>
-  <h3 class="sub">On the bench</h3>
-  <ul class="more" style="margin-top:20px">
-    <li><strong>India Trade Partner Dashboard</strong><p>Power BI, built only from Ministry of Commerce, RBI and MoSPI data: top partners, trade balance, commodity mix and five-year change.</p><span class="small when num">Planned for Jan 2027</span></li>
-    <li><strong>OEE and Line Efficiency Calculator</strong><p>Excel: availability, performance and quality with a loss breakdown, on illustrative data.</p><span class="small when num">Planned for Feb 2027</span></li>
-    <li><strong>Hardware System Diagnostics Engine</strong><p>Python: CPU, memory and disk monitoring with logging and alerts.</p><span class="small when">In progress</span></li>
-  </ul>
-</div></section>
-
-<style>
 .write{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(24px,5vw,72px);margin-top:44px;align-items:start}
 .arts li{padding:20px 0;border-top:1px solid var(--line)}
 .arts li:last-child{border-bottom:1px solid var(--line)}
@@ -331,7 +428,7 @@ input[type=range]{grid-column:1/-1;width:100%;accent-color:var(--magenta);height
   <div class="write">
     <ul class="arts">
       <li><strong>One Formula, Two Worlds: How the HHI Measures Both Market Power and Import Dependence</strong><span class="small">Article, December 2026. How one concentration formula serves both competition law and trade, and what it cannot tell you.</span></li>
-      <li><strong>Reading a Loan Book: What a Risk Dashboard Taught Me About Credit Scores</strong><span class="small">Article, scheduled for 18 December 2026.</span></li>
+      <li><strong>Reading a Loan Book: What a Risk Dashboard Taught Me About Credit Scores</strong><span class="small">Article, December 2026. What 2,376 loans say about credit scores, price and default.</span></li>
       <li><strong>The true cost of education-loan interest, and Gulf remittances to India</strong><span class="small">Two posts, November 2026.</span></li>
     </ul>
     <div class="panel reach" id="reach">
@@ -424,9 +521,9 @@ input[type=range]{grid-column:1/-1;width:100%;accent-color:var(--magenta);height
 .tongues{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
 .tongues li{background:var(--water);border-radius:14px;padding:14px 12px;animation:glow 9s calc(var(--i)*1s) infinite}
 .tongues b{display:block;font:600 1.35rem/1.3 var(--display);min-height:1.4em}
-@keyframes glow{0%,11%,100%{background:var(--water);color:var(--ink)}3%,8%{background:var(--magenta);color:var(--water)}}
-.tongues li span{font-size:.8rem;opacity:.8}
-@media (max-width:820px){.tools{grid-template-columns:1fr}}@media (max-width:520px){.kit li{grid-template-columns:1fr}}
+@keyframes glow{0%,11%,100%{box-shadow:inset 0 0 0 0 var(--magenta)}3%,8%{box-shadow:inset 0 0 0 3px var(--magenta)}}
+.tongues li span{font-size:.8rem}
+@media (max-width:820px){.tools{grid-template-columns:minmax(0,1fr)}}@media (max-width:400px){.tongues{grid-template-columns:repeat(2,minmax(0,1fr))}}@media (max-width:520px){.kit li{grid-template-columns:1fr}}
 </style>
 <section class="sec" id="tools" style="background:var(--shoal)"><div class="wrap">
   <h2>Tools and languages</h2>
@@ -463,7 +560,7 @@ input[type=range]{grid-column:1/-1;width:100%;accent-color:var(--magenta);height
 .links{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px;align-items:center}
 .mail{font:500 clamp(1.3rem,3.4vw,2rem)/1.3 var(--display);margin-top:26px;word-break:break-word}
 .mail a{text-decoration-color:var(--magenta);text-underline-offset:6px}
-footer{padding:28px 0 44px;color:var(--ink2);font-size:.84rem;border-top:1px solid var(--line);margin-top:clamp(56px,8vw,96px)}
+footer{padding:28px 0 44px;background:var(--water);color:var(--ink2);font-size:.84rem;border-top:1px solid var(--line);margin-top:clamp(56px,8vw,96px)}
 </style>
 <section class="sec hello" id="hello" style="padding-bottom:0"><div class="wrap">
   <h2 aria-label="Hello"><span id="greet">Hello</span></h2>
@@ -471,11 +568,14 @@ footer{padding:28px 0 44px;color:var(--ink2);font-size:.84rem;border-top:1px sol
   <p class="mail"><a href="mailto:kartikeya.k.solanki@gmail.com">kartikeya.k.solanki@gmail.com</a></p>
   <div class="links">
     <button class="btn" id="copy" type="button">Copy email address</button>
+    <a class="btn quiet" href="https://kartikeyasolanki.github.io/portfolio/Kartikeya-Solanki-Resume.pdf">Resume</a>
     <a class="btn quiet" href="https://www.linkedin.com/in/kartikeyasolanki" target="_blank" rel="noopener">LinkedIn</a>
     <a class="btn quiet" href="https://github.com/kartikeyasolanki" target="_blank" rel="noopener">GitHub</a>
   </div>
-  <footer>Kartikeya Solanki, IIM Mumbai. Last updated December 2026. The chart is a simplified sketch and not for navigation.</footer>
 </div></section>
+</main>
+<footer><div class="wrap">Kartikeya Solanki, IIM Mumbai. Last updated December 2026. The chart is a simplified sketch and not for navigation.</div></footer>
+
 
 <script>
 (function(){
@@ -486,7 +586,7 @@ var $=function(s){return document.querySelector(s)};
 function css(n){return getComputedStyle(root).getPropertyValue(n).trim()}
 var C={};function readC(){['water','shoal','land','coast','ink','ink2','line','magenta','ok','warn','bad'].forEach(function(k){C[k]=css('--'+k)})}
 readC();
-var themeSubs=[];function onTheme(){readC();themeSubs.forEach(function(f){f()})}
+var wakes=[];var themeSubs=[];function onTheme(){readC();themeSubs.forEach(function(f){f()})}
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change',onTheme);
 new MutationObserver(onTheme).observe(root,{attributes:true,attributeFilter:['data-theme']});
 function seen(el,fn,th){if(!('IntersectionObserver' in window)){fn();return}
@@ -559,14 +659,28 @@ function start(){if(run)return;run=true;if(!t0)t0=performance.now();requestAnima
 fit();themeSubs.push(function(){if(!run||still)draw(performance.now())});
 if('ResizeObserver' in window)new ResizeObserver(function(){fit();if(!run||still)draw(performance.now())}).observe(cv);
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){if(!run||still)draw(performance.now())});
-if(still){draw(0)}else{live(cv,start,function(){run=false});
+if(still){draw(0)}else{live(cv,start,function(){run=false});wakes.push(function(){if(run)requestAnimationFrame(draw)});
   cv.parentNode.parentNode.addEventListener('pointermove',function(e){if(e.pointerType==='touch')return;tx=(e.clientX/W-.5)*-10;ty=(e.clientY/H-.5)*-8})}
 document.querySelectorAll('#legs li').forEach(function(li){li.addEventListener('pointerenter',function(){hot=+li.dataset.c;if(still)draw(0)});li.addEventListener('pointerleave',function(){hot=-1;if(still)draw(0)})});
 })();
 
+/* ---------- menu + motion ---------- */
+(function(){
+var m=$('#menu'),nav=$('#nav'),mo=$('#motion'),links=nav.querySelectorAll('a');
+function open(v){nav.classList.toggle('open',v);m.setAttribute('aria-expanded',String(v));m.textContent=v?'Close':'Menu'}
+m.addEventListener('click',function(){open(!nav.classList.contains('open'))});
+nav.addEventListener('click',function(e){if(e.target.closest('a'))open(false)});
+addEventListener('keydown',function(e){if(e.key==='Escape'&&nav.classList.contains('open')){open(false);m.focus()}});
+document.addEventListener('click',function(e){if(!e.target.closest('.top'))open(false)});
+if(still)mo.hidden=true;
+mo.addEventListener('click',function(){still=!still;root.classList.toggle('still',still);mo.setAttribute('aria-pressed',String(still));mo.textContent=still?'Resume motion':'Pause motion';if(!still)wakes.forEach(function(f){f()})});
+if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;links.forEach(function(a){if(a.hash==='#'+e.target.id)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current')})})},{rootMargin:'-40% 0px -55% 0px'});
+  document.querySelectorAll('main > section, #start').forEach(function(x){io.observe(x)})}
+})();
+
 /* ---------- rail + progress ---------- */
 (function(){
-var S=[['start','Start'],['study','Study'],['work','Work'],['writing','Writing'],['lead','Responsibility'],['rooms','Industry'],['honours','Honours'],['tools','Tools'],['hello','Hello']];
+var S=[['start','Start'],['work','Work'],['study','Study'],['writing','Writing'],['lead','Responsibility'],['rooms','Industry'],['honours','Honours'],['tools','Tools'],['hello','Hello']];
 var rail=$('#rail'),bar=$('#bar'),n=S.length,h=1000,d='M22 0';
 for(var i=1;i<n;i++){var y0=(i-1)/(n-1)*h,y1=i/(n-1)*h,dx=i%2?16:-16;d+=' C'+(22+dx)+' '+(y0+h/(n-1)*.35)+' '+(22+dx)+' '+(y1-h/(n-1)*.35)+' 22 '+y1}
 rail.innerHTML='<svg viewBox="0 0 44 1000" preserveAspectRatio="none" aria-hidden="true"><path class="track" d="'+d+'"/><path class="done" id="railDone" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1" d="'+d+'"/></svg><i class="boat" id="boat" aria-hidden="true"></i>'+S.map(function(s,i){return '<a href="#'+s[0]+'" style="top:'+(i/(n-1)*100)+'%;--x:22px"><i></i><span>'+s[1]+'</span></a>'}).join('');
@@ -580,24 +694,27 @@ addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(u
 })();
 
 /* ---------- small reveals ---------- */
-document.querySelectorAll('.merge,.reach').forEach(function(el){seen(el,function(){el.classList.add('seen')},.4)});
+document.querySelectorAll('.merge,.reach,.bands').forEach(function(el){seen(el,function(){el.classList.add('seen')},.4)});
 seen($('#imp'),function(){count($('#imp'),13600,1400,function(v){return IN(Math.round(v/100)*100)+'+'})},.6);
 
 /* ---------- HHI ---------- */
 (function(){
-var s=$('#hhiS'),n=$('#hhiN'),bars=$('#hhiBars').children,pin=$('#hhiPin'),v=$('#hhiV'),chips=document.querySelectorAll('#hhi .chip'),cur=2000;
-function upd(){var N=+n.value,min=Math.ceil(100/N*2)/2;s.min=min;if(+s.value<min)s.value=min;var S=+s.value,rest=(100-S)/(N-1),h=S*S+(N-1)*rest*rest;
-  $('#hhiSo').textContent=(S%1?S.toFixed(1):S)+'%';$('#hhiNo').textContent=N;
-  for(var i=0;i<bars.length;i++){var sh=i===0?S:i<N?rest:0;bars[i].style.height=sh+'%';bars[i].classList.toggle('off',i>=N)}
-  pin.style.left=Math.min(100,h/100)+'%';
+var s=$('#hhiS'),n=$('#hhiN'),bars=$('#hhiBars').children,pin=$('#hhiPin'),v=$('#hhiV'),chips=document.querySelectorAll('#hhi .chip'),cur=1820,real=true,RS=[36.35,12.45,11.93,11.48,3.74,24.05],T=$('#hhiT'),RT=T.textContent;
+function show(h){pin.style.left=Math.min(100,h/100)+'%';
   var from=cur,t0=performance.now();cur=h;if(still){pin.textContent=IN(h)}else{(function f(t){var p=ease((t-t0)/500);pin.textContent=IN(from+(h-from)*p);if(p<1&&cur===h)requestAnimationFrame(f)})(t0)}
   var band=h<1500?['unconcentrated','ok']:h<=2500?['moderately concentrated','warn']:['severely concentrated','bad'];
-  v.textContent='HHI '+IN(h)+': '+band[0];v.style.color='var(--'+band[1]+')';
+  v.textContent='HHI '+IN(h)+': '+band[0];v.style.color='var(--'+band[1]+')'}
+function mode(on){real=on;$('#hhiC').hidden=on;$('#hhiL').hidden=!on;$('#hhiBars').classList.toggle('real',on);T.textContent=on?RT:'Illustrative shares, not trade data. The other suppliers split the remainder equally.'}
+function truth(){mode(true);for(var i=0;i<bars.length;i++){bars[i].style.height=(i<6?RS[i]:0)+'%';bars[i].classList.toggle('off',i>5)}show(1820);chips.forEach(function(c){c.setAttribute('aria-pressed',String(!!c.dataset.real))})}
+function upd(){mode(false);var N=+n.value,min=Math.ceil(100/N*2)/2;s.min=min;if(+s.value<min)s.value=min;var S=+s.value,rest=(100-S)/(N-1),h=S*S+(N-1)*rest*rest;
+  $('#hhiSo').textContent=(S%1?S.toFixed(1):S)+'%';$('#hhiNo').textContent=N;
+  for(var i=0;i<bars.length;i++){var sh=i===0?S:i<N?rest:0;bars[i].style.height=sh+'%';bars[i].classList.toggle('off',i>=N)}
+  show(h);
   chips.forEach(function(c){c.setAttribute('aria-pressed',String(+c.dataset.n===N&&Math.abs(+c.dataset.s-S)<.01))})}
 s.addEventListener('input',upd);n.addEventListener('input',upd);
-chips.forEach(function(c){c.addEventListener('click',function(){n.value=c.dataset.n;s.min=Math.ceil(100/+c.dataset.n*2)/2;s.value=c.dataset.s;upd()})});
+chips.forEach(function(c){c.addEventListener('click',function(){if(c.dataset.real){truth();return}n.value=c.dataset.n;s.min=Math.ceil(100/+c.dataset.n*2)/2;s.value=c.dataset.s;upd()})});
 for(var i=0;i<bars.length;i++)bars[i].style.height='0%';
-seen($('#hhi'),upd,.25);
+$('#hhiBars').classList.add('real');seen($('#hhi'),truth,.25);
 })();
 
 /* ---------- supply network ---------- */
@@ -635,14 +752,16 @@ $('#netReset').addEventListener('click',function(){closed={};solve();if(!run||st
 place();solve();themeSubs.push(function(){if(!run||still)draw(performance.now())});
 if('ResizeObserver' in window)new ResizeObserver(function(){place();if(!run||still)draw(performance.now())}).observe(cv);
 if(still)draw(0);else live(cv,function(){if(!run){run=true;last=performance.now();requestAnimationFrame(draw)}},function(){run=false});
+wakes.push(function(){if(run){last=performance.now();requestAnimationFrame(draw)}});
 })();
 
 /* ---------- 2,376 dots ---------- */
 (function(){
-var cv=$('#dots'),x=cv.getContext('2d'),W,H,D,t0=0,done=false;
+var cv=$('#dots'),x=cv.getContext('2d'),W,H,D,t0=0,done=false,bad={},left=330,sd=7;
+while(left){sd=(sd*16807)%2147483647;var q=sd%2376;if(!bad[q]){bad[q]=1;left--}}
 function size(){var r=cv.getBoundingClientRect();if(!r.width)return false;D=Math.min(devicePixelRatio||1,2);W=r.width;H=r.height;cv.width=W*D;cv.height=H*D;return true}
 function draw(now){var p=still||done?1:Math.min(1,(now-t0)/1800);x.setTransform(D,0,0,D,0,0);x.clearRect(0,0,W,H);var s=W/66,r=Math.max(1,s*.3);
-  for(var c=0;c<66;c++)for(var rr=0;rr<36;rr++){var f=(c+rr*.6)/(66+21.6),a=ease((p*1.35-f)/.35);if(a<=0)continue;var edge=a<1;x.globalAlpha=a;x.fillStyle=edge?C.magenta:C.ink;x.beginPath();x.arc((c+.5)*s,(rr+.5)*s,edge?r*1.5:r,0,7);x.fill()}
+  for(var c=0;c<66;c++)for(var rr=0;rr<36;rr++){var f=(c+rr*.6)/(66+21.6),a=ease((p*1.35-f)/.35);if(a<=0)continue;var edge=a<1;x.globalAlpha=a;var b=bad[c*36+rr];x.fillStyle=edge||b?C.magenta:C.ink2;x.beginPath();x.arc((c+.5)*s,(rr+.5)*s,edge?r*1.5:b?r*1.25:r,0,7);x.fill()}
   x.globalAlpha=1;if(p<1)requestAnimationFrame(draw);else done=true}
 function go(){if(!size())return;t0=performance.now();draw(t0);if(!still)count($('#dotsN'),2376,1800,IN)}
 seen(cv,go,.35);themeSubs.push(function(){if(done)draw(0)});
@@ -676,7 +795,7 @@ svg.innerHTML=h+'<circle class="me" r="6.5"/>';
 /* ---------- greeting + copy ---------- */
 (function(){
 var g=$('#greet'),w=[['Hello','en'],['नमस्ते','hi'],['ਨਮਸਕਾਰ','pa'],['Bonjour','fr'],['Hallo','de'],['مرحبا','ar'],['آداب','ur'],['வணக்கம்','ta'],['ආයුබෝවන්','si']],i=0,on=false,timer;
-if(!still)live(g,function(){if(on)return;on=true;timer=setInterval(function(){g.classList.add('out');setTimeout(function(){i=(i+1)%w.length;g.textContent=w[i][0];g.lang=w[i][1];g.classList.remove('out')},360)},2100)},function(){on=false;clearInterval(timer)});
+if(!still)live(g,function(){if(on)return;on=true;timer=setInterval(function(){if(still)return;g.classList.add('out');setTimeout(function(){i=(i+1)%w.length;g.textContent=w[i][0];g.lang=w[i][1];g.classList.remove('out')},360)},2100)},function(){on=false;clearInterval(timer)});
 var b=$('#copy');b.addEventListener('click',function(){var done=function(){b.textContent='Copied';setTimeout(function(){b.textContent='Copy email address'},1800)};
   try{navigator.clipboard.writeText('kartikeya.k.solanki@gmail.com').then(done,function(){b.textContent='Select the address above to copy it'})}catch(e){b.textContent='Select the address above to copy it'}});
 })();
