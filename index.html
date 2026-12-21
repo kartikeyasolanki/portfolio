@@ -176,16 +176,16 @@ input[type=range]{grid-column:1/-1;width:100%;accent-color:var(--magenta);height
 
   <article class="proj">
     <div>
-      <p class="meta">Python capstone at IIM Mumbai, September 2026 to now</p>
-      <h3>Aayaatra, an import-dependence analyser</h3>
-      <p>Aayaatra measures how concentrated India's imports of energy, fertiliser and food are across supplier countries. The name joins <em>aayaat</em>, import, and <em>yatra</em>, journey.</p>
+      <p class="meta">Personal project in Python and JavaScript, September 2026 to now</p>
+      <h3>Aayaatra, an early-warning system for India's import dependence</h3>
+      <p>Aayaatra tracks how far India relies on a few supplier countries for energy, fertiliser, edible oil, electronics, critical minerals and pharmaceutical inputs. The name joins <em>aayaat</em>, import, and <em>yatra</em>, journey.</p>
       <ul class="pts">
         <li>Scores each sector with the Herfindahl-Hirschman Index and bands it: below 1,500 unconcentrated, 1,500 to 2,500 moderate, above 2,500 severe.</li>
         <li>Flags any month that moves 60% or more against the average of the three months before it.</li>
         <li>Models a disruption: for a chosen supplier, cut and duration, it works out the volume at risk, what other suppliers could replace, and the gap left over.</li>
-        <li>Grades every claim in an evidence register, so only verified claims reach a briefing.</li>
+        <li>Labels each figure real, estimated or synthetic, with its source and date.</li>
       </ul>
-      <p>It is object-oriented Python with unit tests, and it runs on synthetic demonstration data: 3 sectors, 11 commodities and 26 partner countries. The first phase was reviewed as excellent. I am now growing it into a personal project on real public trade data.</p>
+      <p>It runs on real public data: monthly UN Comtrade imports by supplier from January 2019, IMF PortWatch port and chokepoint traffic, and World Bank commodity prices. It began as my Python capstone at IIM Mumbai. As of December 2026, nine of twelve planned phases are built, on a private site.</p>
     </div>
     <div class="panel" id="hhi">
       <h4>Try the formula behind it</h4>
