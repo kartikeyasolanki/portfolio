@@ -7,7 +7,7 @@
 <meta name="claude:search" content="Personal portfolio website of Kartikeya Solanki, an undergraduate at IIM Mumbai who also studies data science at IIT Madras. It opens on an animated sea chart tracing a route through five cities, then presents projects, writing, leadership, honours and skills. Visitors can try three small interactive demos: an import concentration (HHI) gauge, a supply chain network with sites to close, and a loan EMI calculator.">
 <meta name="description" content="Kartikeya Solanki: undergraduate at IIM Mumbai and data science student at IIT Madras. Projects in supply chains, import dependence, loan analytics and simulation.">
 <meta property="og:title" content="Kartikeya Solanki">
-<meta property="og:description" content="I build models of how goods, money and risk move. IIM Mumbai and IIT Madras.">
+<meta property="og:description" content="I work on models of how goods, money and risk move. IIM Mumbai and IIT Madras.">
 <meta property="og:type" content="profile">
 <meta property="og:url" content="https://kartikeyasolanki.github.io/portfolio/">
 <meta property="og:site_name" content="Kartikeya Solanki">
@@ -19,7 +19,7 @@
 <meta name="theme-color" content="#F3F7F6" media="(prefers-color-scheme:light)">
 <meta name="theme-color" content="#0D1F3A" media="(prefers-color-scheme:dark)">
 <link rel="canonical" href="https://kartikeyasolanki.github.io/portfolio/">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfilePage","dateModified":"2026-12-23T13:00:00+05:30","mainEntity":{"@type":"Person","name":"Kartikeya Solanki","url":"https://kartikeyasolanki.github.io/portfolio/","description":"Undergraduate at IIM Mumbai and data science student at IIT Madras, working on supply chains, import dependence, loan analytics and simulation.","affiliation":[{"@type":"CollegeOrUniversity","name":"Indian Institute of Management Mumbai"},{"@type":"CollegeOrUniversity","name":"Indian Institute of Technology Madras"}],"knowsAbout":["Supply chain simulation","Data analysis","Python","Excel","Power BI","AnyLogic"],"knowsLanguage":["en","hi","pa"],"sameAs":["https://www.linkedin.com/in/kartikeyasolanki","https://github.com/kartikeyasolanki"]}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfilePage","dateModified":"2026-12-23T18:00:00+05:30","mainEntity":{"@type":"Person","name":"Kartikeya Solanki","url":"https://kartikeyasolanki.github.io/portfolio/","description":"Undergraduate at IIM Mumbai and data science student at IIT Madras, working on supply chains, import dependence, loan analytics and simulation.","affiliation":[{"@type":"CollegeOrUniversity","name":"Indian Institute of Management Mumbai"},{"@type":"CollegeOrUniversity","name":"Indian Institute of Technology Madras"}],"knowsAbout":["Supply chain simulation","Data analysis","Python","Excel","Power BI","AnyLogic"],"knowsLanguage":["en","hi","pa"],"sameAs":["https://www.linkedin.com/in/kartikeyasolanki","https://github.com/kartikeyasolanki"]}}</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2315223E'/%3E%3Cpath d='M7 22C12 8 20 24 25 10' fill='none' stroke='%23FF7DC6' stroke-width='2.5' stroke-linecap='round'/%3E%3Ccircle cx='25' cy='10' r='3' fill='%23FF7DC6'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -134,7 +134,7 @@ html:not(.js) .top .in,html:not(.js) .top nav{flex-wrap:wrap}html:not(.js) .top{
   <div class="sea"><canvas id="chart" role="img" aria-label="A sea chart of South Asia and the Arabian Sea. A route runs from Dhaka to Colombo, Jeddah, Chandigarh and Mumbai."></canvas></div>
   <div class="copy">
     <h1><span><b>Kartikeya</b></span><span><b>Solanki</b></span></h1>
-    <p>I build models of how goods, money and risk move. I am in the first undergraduate cohort at IIM Mumbai and study data science at IIT Madras alongside it.</p>
+    <p>I work on models of how goods, money and risk move. I am in the first undergraduate cohort at IIM Mumbai and study data science at IIT Madras alongside it.</p>
     <div class="cta"><a class="btn" href="#work">See the work</a><a class="btn quiet" href="#hello">Get in touch</a></div>
   </div>
 </div>
@@ -209,22 +209,23 @@ input[type=range]{grid-column:1/-1;width:100%;accent-color:var(--magenta);height
 .verdict{margin-top:16px;font:italic 500 1.5rem/1.3 var(--display)}
 </style>
 <section class="sec work" id="work"><div class="wrap">
-  <h2>Things I have built</h2>
+  <h2>Things I have worked on</h2>
   <p class="lede">All of this is from my first semester. Three of the projects have something you can try, and the fourth shows what the data said.</p>
 
   <article class="proj">
     <div>
-      <p class="meta">Personal project in Python and JavaScript, September 2026 to now</p>
+      <p class="meta">Personal project, September 2026 to now</p>
       <h3 id="aayaatra">Aayaatra, an early-warning system for India's import dependence</h3>
       <p>Aayaatra tracks how far India relies on a few supplier countries for energy, fertiliser, edible oil, electronics, critical minerals and pharmaceutical inputs. The name joins <em>aayaat</em>, import, and <em>yatra</em>, journey.</p>
       <ul class="pts">
         <li>Scores each sector with the Herfindahl-Hirschman Index and bands it: below 1,500 unconcentrated, 1,500 to 2,500 moderate, above 2,500 severe.</li>
         <li>Flags any month that moves 60% or more against the average of the three months before it.</li>
         <li>Models a disruption: for a chosen supplier, cut and duration, it works out the volume at risk, what other suppliers could replace, and the gap left over.</li>
-        <li>Labels each figure real, estimated or synthetic, with its source and date.</li>
+        <li>Labels each figure by type, such as real, model or backtest, with its source and date.</li>
         <li>Tested against seven supply shocks from 2020 to 2026, its alert rule caught three (95% range 16% to 75%, a small sample).</li>
       </ul>
-      <p>It runs on real public data: monthly UN Comtrade imports by supplier from January 2019, IMF PortWatch port and chokepoint traffic, and World Bank commodity prices. It began as my Python capstone at IIM Mumbai. As of December 2026, nine of twelve planned phases are built, on a private site.</p>
+      <p>It runs on real public data: monthly UN Comtrade imports by supplier from January 2019, IMF PortWatch port and chokepoint traffic, and World Bank commodity prices. It covers 38 products, on a private site.</p>
+      <p>I set the direction, make the product decisions, pull data by hand and check each release. AI coding agents write most of the code, and I manage them through a 216-entry decision log and tests that every release has to pass. The idea grew out of my Python capstone at IIM Mumbai.</p>
     </div>
     <div class="panel" id="hhi">
       <h4>How concentrated is India's crude oil supply?</h4>
@@ -262,7 +263,7 @@ input[type=range]{grid-column:1/-1;width:100%;accent-color:var(--magenta);height
         <li>The first model had 3 supplier groups, 3 factories running 5 lines, 2 distribution centres, 8 regional markets and 10 products over a 25-week horizon.</li>
         <li>I ran a baseline and a variation experiment on a reorder point, tracking service, lead time, cost, inventory and line utilisation.</li>
         <li>That work led to my selection onto the institute's live project with the company, alongside an MBA student and three faculty members.</li>
-        <li>I then rebuilt the chain in AnyLogic to test what happens when a supplier closes, a lead time stretches or an air route is blocked.</li>
+        <li>I specified an AnyLogic version, built with AI tools, and presented it to the company's team. It tests what happens when a supplier closes, a lead time stretches or an air route is blocked.</li>
       </ul>
     </div>
     <div class="panel">
